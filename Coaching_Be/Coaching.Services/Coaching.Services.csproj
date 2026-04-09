@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Coaching.Core\Coaching.Core.csproj" />
+    <ProjectReference Include="..\Coaching.DataModel\Coaching.DataModel.csproj" />
+    <ProjectReference Include="..\Coaching.Repositories\Coaching.Repositories.csproj" />
+    <ProjectReference Include="..\Coaching.ViewModel\Coaching.ViewModel.csproj" />
+  </ItemGroup>
+
+</Project>

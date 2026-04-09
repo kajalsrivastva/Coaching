@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Coaching.Core/Coaching.Core.csproj" />
+  <Project Path="Coaching.DataModel/Coaching.DataModel.csproj" />
+  <Project Path="Coaching.Repositories/Coaching.Repositories.csproj" />
+  <Project Path="Coaching.Services/Coaching.Services.csproj" />
+  <Project Path="Coaching.ViewModel/Coaching.ViewModel.csproj" />
+  <Project Path="Coaching.WebApi/Coaching.WebApi.csproj" />
+</Solution>
