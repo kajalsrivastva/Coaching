@@ -141,7 +141,8 @@ namespace Coaching.Repositories.Concrete
             var roles = await _userManager.GetRolesAsync(user);
 
             if (roles.Contains(Roles.Admin.ToString())
-                    || roles.Contains(Roles.Lawyer.ToString())
+                    || roles.Contains(Roles.Student.ToString())
+                    || roles.Contains(Roles.Coach.ToString())
                     || roles.Contains(Roles.User.ToString())
                 )
             {

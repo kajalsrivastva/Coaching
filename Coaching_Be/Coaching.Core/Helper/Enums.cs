@@ -11,8 +11,10 @@ namespace Coaching.Core.Helper
     {
         [Description("Admin")]
         Admin,
-        [Description("Lawyer")]
-        Lawyer,
+        [Description("Student")]
+        Student,
+        [Description("Coach")]
+        Coach,
         [Description("User")]
         User
     }

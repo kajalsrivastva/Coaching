@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { Phone, MapPin, Mail, Facebook, Youtube, Instagram } from "lucide-react";
+
+export default function Footer() {
+  return (
+    <footer className="bg-primary-dark text-white">
+      <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        {/* Brand */}
+        <div>
+          <div className="flex items-center gap-2 mb-4">
+            <div className="bg-white rounded-full w-10 h-10 flex items-center justify-center">
+              <span className="text-primary font-black text-lg">PCC</span>
+            </div>
+            <div>
+              <p className="font-black text-xl">PCC</p>
+              <p className="text-xs text-blue-300">Subodh Sir</p>
+            </div>
+          </div>
+          <p className="text-blue-200 text-sm">
+            Ramnagar क्षेत्र में सफलता का परचम लहराने के बाद, चलो साथ मिलकर सफलता के नए milestone स्थापित करें।
+          </p>
+          <div className="flex gap-3 mt-4">
+            <a href="#" aria-label="Facebook" className="hover:text-gold transition-colors"><Facebook size={20} /></a>
+            <a href="#" aria-label="Youtube" className="hover:text-gold transition-colors"><Youtube size={20} /></a>
+            <a href="#" aria-label="Instagram" className="hover:text-gold transition-colors"><Instagram size={20} /></a>
+          </div>
+        </div>
+
+        {/* Quick Links */}
+        <div>
+          <h3 className="font-bold text-lg mb-4 text-gold">Quick Links</h3>
+          <ul className="space-y-2 text-blue-200">
+            {["Home", "Courses", "About", "Results", "Contact"].map((item) => (
+              <li key={item}>
+                <Link href={`/${item.toLowerCase() === "home" ? "" : item.toLowerCase()}`} className="hover:text-white transition-colors">
+                  {item}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Courses */}
+        <div>
+          <h3 className="font-bold text-lg mb-4 text-gold">Courses</h3>
+          <ul className="space-y-2 text-blue-200 text-sm">
+            <li>Class 11th Physics</li>
+            <li>Class 11th Mathematics</li>
+            <li>Class 12th Physics</li>
+            <li>Class 12th Mathematics</li>
+            <li>JEE Foundation</li>
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h3 className="font-bold text-lg mb-4 text-gold">Contact Us</h3>
+          <ul className="space-y-3 text-blue-200 text-sm">
+            <li className="flex items-center gap-2">
+              <Phone size={16} className="text-accent" />
+              <a href="tel:9934457741" className="hover:text-white">9934457741</a>
+            </li>
+            <li className="flex items-start gap-2">
+              <MapPin size={16} className="text-accent mt-0.5" />
+              <span>Ramnagar, Bihar</span>
+            </li>
+            <li className="flex items-center gap-2">
+              <Mail size={16} className="text-accent" />
+              <a href="mailto:info@pcccoaching.com" className="hover:text-white">info@pcccoaching.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-blue-800 text-center py-4 text-blue-300 text-sm">
+        © {new Date().getFullYear()} PCC - Subodh Sir. All rights reserved.
+      </div>
+    </footer>
+  );
+}

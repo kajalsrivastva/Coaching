@@ -121,10 +121,35 @@ builder.Services.AddTransient<IAccountsServices,AccountsServices>();
 builder.Services.AddTransient<IAccountsRepository,AccountsRepository>();
 builder.Services.AddTransient<IUserProfileService,UserProfileService>();
 builder.Services.AddTransient<IUserProfileRepository,UserProfileRepository>();
-builder.Services.AddTransient<ICoachingervice, Coachingervice>();
-builder.Services.AddTransient<ILawyerRepository,LawyerRepository>();
-builder.Services.AddTransient<IEnquiryService,EnquiryService>();
-builder.Services.AddTransient<IEnquiryRepository,EnquiryRepository>();
+// Coaching domain services
+builder.Services.AddTransient<ICourseService, CourseService>();
+builder.Services.AddTransient<ICourseRepository, CourseRepository>();
+builder.Services.AddTransient<IBatchService, BatchService>();
+builder.Services.AddTransient<IBatchRepository, BatchRepository>();
+builder.Services.AddTransient<IEnrollmentService, EnrollmentService>();
+builder.Services.AddTransient<IEnrollmentRepository, EnrollmentRepository>();
+builder.Services.AddTransient<ITestimonialService, TestimonialService>();
+builder.Services.AddTransient<ITestimonialRepository, TestimonialRepository>();
+builder.Services.AddTransient<IContactQueryService, ContactQueryService>();
+builder.Services.AddTransient<IContactQueryRepository, ContactQueryRepository>();
+builder.Services.AddTransient<ISiteSettingsService, SiteSettingsService>();
+builder.Services.AddTransient<ISiteSettingsRepository, SiteSettingsRepository>();
+#endregion
+
+#region CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:3000",
+                "https://localhost:3000"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
 #endregion
 
 var app = builder.Build();
@@ -139,6 +164,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowFrontend");
+
+app.UseAuthentication();
 app.UseAuthorization();
 //seed data configuration
 await SeedUsers.SeedDataAsync(app.Services);

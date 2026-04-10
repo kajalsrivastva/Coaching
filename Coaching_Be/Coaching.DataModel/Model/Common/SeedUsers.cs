@@ -29,7 +29,7 @@ namespace Coaching.DataModel.Model.Common
             }
 
             //Seed default users 
-            var adminEmail = "support@yopmail.com";
+            var adminEmail = "admin@pcccoaching.com";
             var adminUser = await userManager.FindByEmailAsync(adminEmail);
             if (adminUser == null)
             {
@@ -39,7 +39,7 @@ namespace Coaching.DataModel.Model.Common
                     Email = adminEmail,
                     EmailConfirmed = true,
                     IsActive = true,
-                    PhoneNumber = "1234567890"
+                    PhoneNumber = "9934457741"
                 };
                 var result = await userManager.CreateAsync(user, "Admin@123");
                 if (result.Succeeded)
@@ -47,8 +47,8 @@ namespace Coaching.DataModel.Model.Common
                     await userManager.AddToRoleAsync(user, EnumHelper.GetEnumDescription(Roles.Admin));
                     var appUsers = new AppUsers()
                     {
-                        FirstName = "Support",
-                        LastName = "Admin",
+                        FirstName = "Subodh",
+                        LastName = "Sir",
                         AspNetUserId = user.Id,
                         IsActive = true,
                         CreatedDate = DateTime.Now

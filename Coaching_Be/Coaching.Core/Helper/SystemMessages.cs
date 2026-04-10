@@ -25,5 +25,34 @@ namespace Coaching.Core.Helper
         public static string UserProfileUpdateSuccessfully = "User Profile update successfully";
         public static string UserFailedToUpdateProfile = "User Failed to update profile";
         public static string RecordsReturnedSuccessfully = "Records Returned Successfully.";
+
+        // Course & Batch
+        public static string CourseCreatedSuccessfully = "Course created successfully.";
+        public static string CourseUpdatedSuccessfully = "Course updated successfully.";
+        public static string CourseDeletedSuccessfully = "Course deleted successfully.";
+        public static string CourseNotFound = "Course not found.";
+
+        public static string BatchCreatedSuccessfully = "Batch created successfully.";
+        public static string BatchUpdatedSuccessfully = "Batch updated successfully.";
+        public static string BatchNotFound = "Batch not found.";
+
+        // Enrollment
+        public static string EnrollmentCreatedSuccessfully = "Enrollment submitted successfully.";
+        public static string EnrollmentAlreadyExists = "You are already enrolled in this batch.";
+        public static string EnrollmentNotFound = "Enrollment not found.";
+        public static string EnrollmentStatusUpdated = "Enrollment status updated.";
+
+        // Testimonial
+        public static string TestimonialCreatedSuccessfully = "Testimonial created successfully.";
+        public static string TestimonialUpdatedSuccessfully = "Testimonial updated successfully.";
+        public static string TestimonialNotFound = "Testimonial not found.";
+
+        // Contact
+        public static string ContactQuerySubmitted = "Your query has been submitted. We will contact you soon.";
+        public static string ContactQueryNotFound = "Contact query not found.";
+
+        // Site Settings
+        public static string SettingsUpdatedSuccessfully = "Settings updated successfully.";
+        public static string SettingsNotFound = "Settings not found.";
     }
 }

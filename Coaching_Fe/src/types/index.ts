@@ -1,0 +1,90 @@
+export interface BaseResponse {
+  responseCode: number;
+  responseMessage: string;
+}
+
+export interface Course {
+  id: number;
+  title: string;
+  description: string;
+  shortDescription: string;
+  subject: string;
+  className: string;
+  fee: number;
+  duration: string;
+  totalSeats: number;
+  badgeText: string;
+  displayOrder: number;
+  batches: Batch[];
+}
+
+export interface Batch {
+  id: number;
+  batchName: string;
+  courseId: number;
+  courseName: string;
+  startDate: string;
+  endDate?: string;
+  totalSeats: number;
+  filledSeats: number;
+  availableSeats: number;
+  status: string;
+}
+
+export interface Testimonial {
+  id: number;
+  studentName: string;
+  classYear: string;
+  score: string;
+  content: string;
+  rating: number;
+  displayOrder: number;
+  isFeatured: boolean;
+}
+
+export interface SiteSetting {
+  id: number;
+  settingKey: string;
+  settingValue: string;
+  description: string;
+  group: string;
+}
+
+export interface Enrollment {
+  id: number;
+  batchId: number;
+  batchName: string;
+  courseName: string;
+  studentName: string;
+  parentName: string;
+  phone: string;
+  email: string;
+  address: string;
+  previousClass: string;
+  status: string;
+  adminRemarks: string;
+  createdDate: string;
+}
+
+export interface ContactQuery {
+  id: number;
+  name: string;
+  phone: string;
+  message: string;
+  status: string;
+  adminNotes: string;
+  createdDate: string;
+}
+
+export interface UserInfo {
+  id: string;
+  appUserId: number;
+  email: string;
+  userName: string;
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  userRoles: string[];
+  isActive: boolean;
+  token: string;
+}
