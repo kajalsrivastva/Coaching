@@ -49,20 +49,35 @@ export default function AdminSettingsPage() {
         </button>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-8">
         {groups.map((group) => (
-          <div key={group} className="bg-white rounded-2xl shadow p-6">
-            <h2 className="text-lg font-bold text-primary capitalize mb-4">{group} Settings</h2>
-            <div className="space-y-4">
+          <div key={group} className="bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="bg-primary px-8 py-4 flex items-center gap-3">
+              <div className="w-1.5 h-6 bg-gold rounded-full" />
+              <h2 className="text-lg font-bold text-white capitalize tracking-wide">{group} Configuration</h2>
+            </div>
+            <div className="p-8 space-y-6">
               {settings.filter((s) => s.group === group).map((s) => (
-                <div key={s.settingKey}>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">{s.description}</label>
-                  <input
-                    value={values[s.settingKey] ?? ""}
-                    onChange={(e) => setValues({ ...values, [s.settingKey]: e.target.value })}
-                    className="w-full border rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary text-sm"
-                  />
-                  <p className="text-xs text-gray-400 mt-1">Key: {s.settingKey}</p>
+                <div key={s.settingKey} className="group/item">
+                  <div className="flex justify-between items-end mb-2">
+                    <label className="block text-sm font-bold text-gray-700">{s.description}</label>
+                    <span className="text-[10px] font-bold text-gray-300 uppercase tracking-widest group-hover/item:text-primary transition-colors">{s.settingKey}</span>
+                  </div>
+                  {s.settingKey.includes("text") || s.settingKey.includes("highlights") ? (
+                    <textarea
+                      rows={s.settingKey.includes("highlights") ? 2 : 4}
+                      value={values[s.settingKey] ?? ""}
+                      onChange={(e) => setValues({ ...values, [s.settingKey]: e.target.value })}
+                      className="w-full border-gray-200 rounded-2xl px-5 py-3.5 focus:outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary text-sm transition-all bg-gray-50/50 hover:bg-white resize-none"
+                      placeholder={s.settingKey.includes("highlights") ? "Use | to separate points (e.g. Point 1 | Point 2)" : ""}
+                    />
+                  ) : (
+                    <input
+                      value={values[s.settingKey] ?? ""}
+                      onChange={(e) => setValues({ ...values, [s.settingKey]: e.target.value })}
+                      className="w-full border-gray-200 rounded-2xl px-5 py-3.5 focus:outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary text-sm transition-all bg-gray-50/50 hover:bg-white"
+                    />
+                  )}
                 </div>
               ))}
             </div>

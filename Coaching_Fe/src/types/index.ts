@@ -15,6 +15,10 @@ export interface Course {
   totalSeats: number;
   badgeText: string;
   displayOrder: number;
+  mode: string;
+  highlightPoints: string;
+  schedule: string;
+  liveClassLink: string;
   batches: Batch[];
 }
 
@@ -35,11 +39,14 @@ export interface Testimonial {
   id: number;
   studentName: string;
   classYear: string;
-  score: string;
+  physicsScore?: string;
+  mathScore?: string;
+  totalScore?: string;
   content: string;
   rating: number;
   displayOrder: number;
   isFeatured: boolean;
+  imageUrl?: string;
 }
 
 export interface SiteSetting {

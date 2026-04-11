@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\Coaching.Core\Coaching.Core.csproj" />
     <ProjectReference Include="..\Coaching.DataModel\Coaching.DataModel.csproj" />
     <ProjectReference Include="..\Coaching.Repositories\Coaching.Repositories.csproj" />

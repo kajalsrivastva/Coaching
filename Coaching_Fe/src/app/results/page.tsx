@@ -1,15 +1,17 @@
 import TestimonialsSection from "@/components/home/TestimonialsSection";
+import { Testimonial } from "@/types";
 
-const toppers = [
-  { name: "Rahul Kumar", year: "2025", physics: 95, math: 92 },
-  { name: "Priya Singh", year: "2025", physics: 91, math: 98 },
-  { name: "Amit Sharma", year: "2024", physics: 94, math: 90 },
-  { name: "Sneha Gupta", year: "2024", physics: 97, math: 95 },
-  { name: "Vikash Yadav", year: "2023", physics: 93, math: 96 },
-  { name: "Pooja Kumari", year: "2023", physics: 90, math: 94 },
-];
+async function getTestimonials(): Promise<Testimonial[]> {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/testimonial`, { cache: 'no-store' });
+    const data = await res.json();
+    return data.responseData ?? [];
+  } catch { return []; }
+}
 
-export default function ResultsPage() {
+export default async function ResultsPage() {
+  const testimonials = await getTestimonials();
+  
   return (
     <div>
       <div className="bg-primary text-white py-16 text-center">
@@ -19,37 +21,44 @@ export default function ResultsPage() {
 
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4">
-          <h2 className="section-title text-center mb-10">Top Performers</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
+          <h2 className="section-title text-center mb-10 text-3xl font-black text-gray-800">Top Performers</h2>
+          <div className="overflow-x-auto rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100">
+            <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="bg-primary text-white">
-                  <th className="px-4 py-3 text-left rounded-tl-lg">Student Name</th>
-                  <th className="px-4 py-3 text-center">Year</th>
-                  <th className="px-4 py-3 text-center">Physics</th>
-                  <th className="px-4 py-3 text-center rounded-tr-lg">Mathematics</th>
+                  <th className="px-6 py-4 text-left font-bold uppercase tracking-wider text-[10px]">Student Name</th>
+                  <th className="px-6 py-4 text-center font-bold uppercase tracking-wider text-[10px]">Class & Year</th>
+                  <th className="px-6 py-4 text-center font-bold uppercase tracking-wider text-[10px]">Physics</th>
+                  <th className="px-6 py-4 text-center font-bold uppercase tracking-wider text-[10px]">Mathematics</th>
+                  <th className="px-6 py-4 text-center font-bold uppercase tracking-wider text-[10px]">Total Score</th>
                 </tr>
               </thead>
-              <tbody>
-                {toppers.map((t, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-gray-50" : "bg-white"}>
-                    <td className="px-4 py-3 font-semibold">{t.name}</td>
-                    <td className="px-4 py-3 text-center text-gray-500">{t.year}</td>
-                    <td className="px-4 py-3 text-center">
-                      <span className="bg-blue-100 text-primary font-bold px-3 py-1 rounded-full">{t.physics}/100</span>
+              <tbody className="divide-y divide-gray-100">
+                {testimonials.map((t, i) => (
+                  <tr key={t.id || i} className="hover:bg-gray-50/50 transition-colors">
+                    <td className="px-6 py-4 font-bold text-gray-800">{t.studentName}</td>
+                    <td className="px-6 py-4 text-center text-gray-500 font-medium">{t.classYear}</td>
+                    <td className="px-6 py-4 text-center">
+                      <span className="bg-blue-50 text-primary font-bold px-3 py-1 rounded-full border border-blue-100">{t.physicsScore || "-"}</span>
                     </td>
-                    <td className="px-4 py-3 text-center">
-                      <span className="bg-orange-100 text-accent font-bold px-3 py-1 rounded-full">{t.math}/100</span>
+                    <td className="px-6 py-4 text-center">
+                      <span className="bg-orange-50 text-accent font-bold px-3 py-1 rounded-full border border-orange-100">{t.mathScore || "-"}</span>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <span className="bg-green-50 text-green-600 font-black px-4 py-1.5 rounded-full border border-green-100">{t.totalScore || "-"}</span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          {testimonials.length === 0 && (
+            <p className="text-center py-10 text-gray-400">No results to display yet.</p>
+          )}
         </div>
       </section>
 
-      <TestimonialsSection />
+      <TestimonialsSection testimonials={testimonials} />
     </div>
   );
 }

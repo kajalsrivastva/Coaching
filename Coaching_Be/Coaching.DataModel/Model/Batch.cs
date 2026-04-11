@@ -20,7 +20,7 @@ namespace Coaching.DataModel.Model
 
         public DateTime? EndDate { get; set; }
 
-        public int TotalSeats { get; set; }
+        public int? TotalSeats { get; set; }
 
         public int FilledSeats { get; set; } = 0;
 

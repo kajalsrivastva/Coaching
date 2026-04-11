@@ -1,67 +1,148 @@
 "use client";
 import { useAuth } from "@/context/AuthContext";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   LayoutDashboard, BookOpen, Users, MessageSquare,
-  Phone, Settings, LogOut, Layers
+  Phone, Settings, LogOut, Layers, Menu, X, Bell, ChevronDown
 } from "lucide-react";
 
 const navItems = [
-  { href: "/admin", label: "Dashboard", icon: <LayoutDashboard size={18} /> },
-  { href: "/admin/courses", label: "Courses", icon: <BookOpen size={18} /> },
-  { href: "/admin/batches", label: "Batches", icon: <Layers size={18} /> },
-  { href: "/admin/enrollments", label: "Enrollments", icon: <Users size={18} /> },
-  { href: "/admin/testimonials", label: "Testimonials", icon: <MessageSquare size={18} /> },
-  { href: "/admin/contacts", label: "Contact Queries", icon: <Phone size={18} /> },
-  { href: "/admin/settings", label: "Site Settings", icon: <Settings size={18} /> },
+  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+  { href: "/admin/courses", label: "Courses", icon: BookOpen, exact: false },
+  { href: "/admin/batches", label: "Batches", icon: Layers, exact: false },
+  { href: "/admin/enrollments", label: "Enrollments", icon: Users, exact: false },
+  { href: "/admin/testimonials", label: "Toppers & Results", icon: MessageSquare, exact: false },
+  { href: "/admin/contacts", label: "Contact Queries", icon: Phone, exact: false },
+  { href: "/admin/settings", label: "Site Settings", icon: Settings, exact: false },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { user, isAdmin, logout } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    if (!user || !isAdmin) router.push("/admin/login");
-  }, [user, isAdmin, router]);
+    setHydrated(true);
+  }, []);
 
-  if (!user || !isAdmin) return null;
+  useEffect(() => {
+    if (hydrated && (!user || !isAdmin)) {
+      router.push("/login");
+    }
+  }, [hydrated, user, isAdmin, router]);
+
+  if (!hydrated || !user || !isAdmin) {
+    return (
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <svg className="animate-spin h-8 w-8 text-primary" viewBox="0 0 24 24" fill="none">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+          </svg>
+          <p className="text-gray-500 text-sm">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  const isActive = (item: typeof navItems[0]) =>
+    item.exact ? pathname === item.href : pathname.startsWith(item.href);
+
+  const currentPage = navItems.find((i) => isActive(i))?.label ?? "Admin";
+
+  const handleLogout = () => {
+    logout();
+    router.push("/login");
+  };
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex h-screen bg-gray-100 overflow-hidden">
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-20 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <aside className="w-64 bg-primary text-white flex flex-col">
-        <div className="p-6 border-b border-blue-700">
-          <p className="font-black text-xl">PCC Admin</p>
-          <p className="text-blue-300 text-sm">{user.firstName} {user.lastName}</p>
-        </div>
-        <nav className="flex-1 p-4 space-y-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-white/10 transition-colors text-sm font-medium"
-            >
-              {item.icon}
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="p-4 border-t border-blue-700">
-          <button
-            onClick={() => { logout(); router.push("/admin/login"); }}
-            className="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-white/10 w-full text-sm font-medium"
-          >
-            <LogOut size={18} /> Logout
+      <aside
+        className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-primary flex flex-col transition-transform duration-300
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
+      >
+        {/* Logo */}
+        {/* <div className="px-6 py-8 border-b border-white/5 flex items-center justify-between">
+          <Link href="/" className="flex flex-col gap-3 group transition-transform hover:scale-[1.02]">
+            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-lg group-hover:rotate-6 transition-all duration-300">
+              <span className="text-primary font-black text-xl tracking-tighter">PCC</span>
+            </div>
+            <div>
+              <p className="font-black text-white text-sm tracking-tight leading-none uppercase">Premier Coaching Centre</p>
+              <p className="text-blue-300/60 text-[9px] mt-1.5 font-bold uppercase tracking-widest">Admin Panel</p>
+            </div>
+          </Link>
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-white/60 hover:text-white p-2 hover:bg-white/10 rounded-xl transition-colors">
+            <X size={20} />
           </button>
-        </div>
+        </div> */}
+
+        {/* Nav */}
+        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto scrollbar-thin scrollbar-thumb-white/10">
+          <p className="text-white/30 text-[10px] font-bold uppercase tracking-[0.2em] px-3 mb-4">Core Management</p>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setSidebarOpen(false)}
+                className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold transition-all duration-300
+                  ${active
+                    ? "bg-white text-primary shadow-xl shadow-black/10 scale-[1.02]"
+                    : "text-blue-100/70 hover:bg-white/5 hover:text-white hover:translate-x-1"
+                  }`}
+              >
+                <div className={`p-1.5 rounded-lg transition-colors ${active ? "bg-primary/5 text-primary" : "text-inherit"}`}>
+                  <Icon size={18} strokeWidth={2.5} />
+                </div>
+                {item.label}
+                {active && (
+                  <div className="ml-auto w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
       </aside>
 
-      {/* Main */}
-      <main className="flex-1 overflow-auto">
-        <div className="p-8">{children}</div>
-      </main>
+      {/* Main content */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        {/* Minimal header for mobile toggle and page title */}
+        <header className="bg-primary border-b border-white/10 px-6 py-3 flex items-center justify-between flex-shrink-0 lg:hidden">
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="text-white/80 hover:text-white"
+            >
+              <Menu size={22} />
+            </button>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold text-blue-300 uppercase tracking-widest leading-none mb-1">Premier Coaching Centre</span>
+              <h1 className="text-sm font-black text-white leading-none">{currentPage}</h1>
+            </div>
+          </div>
+        </header>
+
+        {/* Page content */}
+        <main className="flex-1 overflow-y-auto p-6">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

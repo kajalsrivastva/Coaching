@@ -36,25 +36,65 @@ export default function AdminContactsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-black text-gray-800 mb-6">Contact Queries ({queries.length})</h1>
-      <div className="space-y-4">
-        {queries.map((q) => (
-          <div key={q.id} className="bg-white rounded-xl shadow p-5 flex justify-between items-start">
-            <div>
-              <p className="font-bold text-gray-800">{q.name} <span className="text-gray-400 font-normal text-sm">— {q.phone}</span></p>
-              <p className="text-gray-600 mt-1">{q.message}</p>
-              <p className="text-xs text-gray-400 mt-2">{new Date(q.createdDate).toLocaleString()}</p>
-            </div>
-            <div className="flex flex-col items-end gap-2">
-              <span className={`px-2 py-1 rounded-full text-xs font-semibold ${statusColors[q.status] ?? ""}`}>{q.status}</span>
-              <div className="flex gap-2">
-                {q.status === "New" && <button onClick={() => updateStatus(q.id, "Contacted")} className="text-xs bg-yellow-500 text-white px-2 py-1 rounded">Mark Contacted</button>}
-                {q.status !== "Resolved" && <button onClick={() => updateStatus(q.id, "Resolved")} className="text-xs bg-green-500 text-white px-2 py-1 rounded">Resolve</button>}
-              </div>
-            </div>
+      <h1 className="text-2xl font-black text-gray-800 mb-6 tracking-tight">Contact Queries ({queries.length})</h1>
+      <div className="bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-primary text-white">
+              <tr>
+                {["Sender Info", "Message", "Received Date", "Status", "Actions"].map(h => (
+                  <th key={h} className="px-6 py-5 text-left font-bold uppercase tracking-wider text-[10px]">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {queries.map((q) => (
+                <tr key={q.id} className="hover:bg-gray-50/80 transition-colors group">
+                  <td className="px-6 py-4">
+                    <p className="font-bold text-gray-800">{q.name}</p>
+                    <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{q.phone}</p>
+                  </td>
+                  <td className="px-6 py-4">
+                    <p className="text-gray-600 font-medium line-clamp-2 max-w-xs">{q.message}</p>
+                  </td>
+                  <td className="px-6 py-4 text-gray-500 font-medium">
+                    {new Date(q.createdDate).toLocaleDateString("en-IN", { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                  </td>
+                  <td className="px-6 py-4">
+                    <span className={`px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest ${statusColors[q.status] ?? ""}`}>
+                      {q.status}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100">
+                      {q.status === "New" && (
+                        <button 
+                          onClick={() => updateStatus(q.id, "Contacted")} 
+                          className="px-3 py-1.5 bg-yellow-50 text-yellow-600 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-yellow-100 transition-all border border-yellow-100"
+                        >
+                          Mark Contacted
+                        </button>
+                      )}
+                      {q.status !== "Resolved" && (
+                        <button 
+                          onClick={() => updateStatus(q.id, "Resolved")} 
+                          className="px-3 py-1.5 bg-green-50 text-green-600 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-green-100 transition-all border border-green-100"
+                        >
+                          Resolve
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {queries.length === 0 && (
+          <div className="text-center py-20">
+            <p className="text-gray-400 font-medium">No contact queries found.</p>
           </div>
-        ))}
-        {queries.length === 0 && <p className="text-center py-8 text-gray-400">No queries yet.</p>}
+        )}
       </div>
     </div>
   );

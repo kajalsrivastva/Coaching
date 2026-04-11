@@ -1,23 +1,29 @@
+"use client";
 import Link from "next/link";
 import { Phone, MapPin, Mail, Facebook, Youtube, Instagram } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Footer() {
+  const { isAdmin } = useAuth();
+
+  if (isAdmin) return null;
+
   return (
     <footer className="bg-primary-dark text-white">
       <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand */}
         <div>
-          <div className="flex items-center gap-2 mb-4">
-            <div className="bg-white rounded-full w-10 h-10 flex items-center justify-center">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="bg-white rounded-xl w-10 h-10 flex items-center justify-center">
               <span className="text-primary font-black text-lg">PCC</span>
             </div>
             <div>
-              <p className="font-black text-xl">PCC</p>
-              <p className="text-xs text-blue-300">Subodh Sir</p>
+              <p className="font-black text-xl leading-none">PCC</p>
+              <p className="text-[10px] text-blue-300 font-bold uppercase tracking-wider">Premier Coaching Centre</p>
             </div>
           </div>
           <p className="text-blue-200 text-sm">
-            Ramnagar क्षेत्र में सफलता का परचम लहराने के बाद, चलो साथ मिलकर सफलता के नए milestone स्थापित करें।
+            Subodh Srivastava Sir के मार्गदर्शन में Physics & Math में सफलता का परचम लहराएं। Ramnagar क्षेत्र का सर्वश्रेष्ठ कोचिंग संस्थान।
           </p>
           <div className="flex gap-3 mt-4">
             <a href="#" aria-label="Facebook" className="hover:text-gold transition-colors"><Facebook size={20} /></a>

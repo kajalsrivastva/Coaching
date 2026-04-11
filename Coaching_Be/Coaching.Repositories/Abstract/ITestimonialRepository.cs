@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Coaching.ViewModel;
 
 namespace Coaching.Repositories.Abstract
@@ -6,8 +8,8 @@ namespace Coaching.Repositories.Abstract
     {
         Task<List<TestimonialResponseVM>> GetAllTestimonials();
         Task<List<TestimonialResponseVM>> GetFeaturedTestimonials();
-        Task<TestimonialResponseVM> CreateTestimonial(TestimonialRequestVM request, string userId);
-        Task<bool> UpdateTestimonial(int id, TestimonialRequestVM request, string userId);
+        Task<TestimonialResponseVM> CreateTestimonial(TestimonialRequestVM request, string userId, string imageUrl);
+        Task<bool> UpdateTestimonial(int id, TestimonialRequestVM request, string userId, string imageUrl);
         Task<bool> DeleteTestimonial(int id);
     }
 }

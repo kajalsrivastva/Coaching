@@ -9,7 +9,7 @@ import { Course, Testimonial } from "@/types";
 
 async function getCourses(): Promise<Course[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/course`, { next: { revalidate: 60 } });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/course`, { cache: 'no-store' });
     const data = await res.json();
     return data.responseData ?? [];
   } catch { return []; }
@@ -17,7 +17,7 @@ async function getCourses(): Promise<Course[]> {
 
 async function getTestimonials(): Promise<Testimonial[]> {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/testimonial/featured`, { next: { revalidate: 60 } });
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/testimonial/featured`, { cache: 'no-store' });
     const data = await res.json();
     return data.responseData ?? [];
   } catch { return []; }

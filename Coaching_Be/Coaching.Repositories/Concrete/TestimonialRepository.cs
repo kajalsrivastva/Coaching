@@ -21,7 +21,10 @@ namespace Coaching.Repositories.Concrete
                     Id = t.Id,
                     StudentName = t.StudentName,
                     ClassYear = t.ClassYear,
-                    Score = t.Score,
+                    PhysicsScore = t.PhysicsScore,
+                    MathScore = t.MathScore,
+                    TotalScore = t.TotalScore,
+                    ImageUrl = t.ImageUrl,
                     Content = t.Content,
                     Rating = t.Rating,
                     DisplayOrder = t.DisplayOrder,
@@ -33,14 +36,17 @@ namespace Coaching.Repositories.Concrete
         public async Task<List<TestimonialResponseVM>> GetFeaturedTestimonials()
         {
             return await _context.Testimonials
-                .Where(t => t.IsActive && t.IsFeatured)
+                .Where(t => t.IsActive && t.IsFeatured.Value)
                 .OrderBy(t => t.DisplayOrder)
                 .Select(t => new TestimonialResponseVM
                 {
                     Id = t.Id,
                     StudentName = t.StudentName,
                     ClassYear = t.ClassYear,
-                    Score = t.Score,
+                    PhysicsScore = t.PhysicsScore,
+                    MathScore = t.MathScore,
+                    TotalScore = t.TotalScore,
+                    ImageUrl = t.ImageUrl,
                     Content = t.Content,
                     Rating = t.Rating,
                     DisplayOrder = t.DisplayOrder,
@@ -49,13 +55,16 @@ namespace Coaching.Repositories.Concrete
                 .ToListAsync();
         }
 
-        public async Task<TestimonialResponseVM> CreateTestimonial(TestimonialRequestVM request, string userId)
+        public async Task<TestimonialResponseVM> CreateTestimonial(TestimonialRequestVM request, string userId, string imageUrl)
         {
             var t = new Testimonial
             {
                 StudentName = request.StudentName,
                 ClassYear = request.ClassYear,
-                Score = request.Score,
+                PhysicsScore = request.PhysicsScore,
+                MathScore = request.MathScore,
+                TotalScore = request.TotalScore,
+                ImageUrl = imageUrl,
                 Content = request.Content,
                 Rating = request.Rating,
                 DisplayOrder = request.DisplayOrder,
@@ -72,7 +81,10 @@ namespace Coaching.Repositories.Concrete
                 Id = t.Id,
                 StudentName = t.StudentName,
                 ClassYear = t.ClassYear,
-                Score = t.Score,
+                PhysicsScore = t.PhysicsScore,
+                MathScore = t.MathScore,
+                TotalScore = t.TotalScore,
+                ImageUrl = t.ImageUrl,
                 Content = t.Content,
                 Rating = t.Rating,
                 DisplayOrder = t.DisplayOrder,
@@ -80,14 +92,20 @@ namespace Coaching.Repositories.Concrete
             };
         }
 
-        public async Task<bool> UpdateTestimonial(int id, TestimonialRequestVM request, string userId)
+        public async Task<bool> UpdateTestimonial(int id, TestimonialRequestVM request, string userId, string imageUrl)
         {
             var t = await _context.Testimonials.FirstOrDefaultAsync(x => x.Id == id && x.IsActive);
             if (t == null) return false;
 
             t.StudentName = request.StudentName;
             t.ClassYear = request.ClassYear;
-            t.Score = request.Score;
+            t.PhysicsScore = request.PhysicsScore;
+            t.MathScore = request.MathScore;
+            t.TotalScore = request.TotalScore;
+            if (!string.IsNullOrEmpty(imageUrl))
+            {
+                t.ImageUrl = imageUrl;
+            }
             t.Content = request.Content;
             t.Rating = request.Rating;
             t.DisplayOrder = request.DisplayOrder;

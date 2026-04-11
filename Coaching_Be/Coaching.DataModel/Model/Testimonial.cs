@@ -8,22 +8,26 @@ namespace Coaching.DataModel.Model
         [Key]
         public int Id { get; set; }
 
-        [Required, MaxLength(200)]
-        public string StudentName { get; set; }
+        [MaxLength(200)]
+        public string? StudentName { get; set; }
 
         [MaxLength(100)]
-        public string ClassYear { get; set; }  // "Class 12th, 2025"
+        public string? ClassYear { get; set; }
 
-        [MaxLength(100)]
-        public string Score { get; set; }      // "Physics: 95/100"
+        public string? PhysicsScore { get; set; }
+        public string? MathScore { get; set; }
+        public string? TotalScore { get; set; }
+
+        [MaxLength(500)]
+        public string? ImageUrl { get; set; }
 
         [MaxLength(1000)]
         public string Content { get; set; }
 
-        public int Rating { get; set; } = 5;   // 1-5
+        public int? Rating { get; set; } = 5;
 
-        public int DisplayOrder { get; set; } = 0;
+        public int? DisplayOrder { get; set; } 
 
-        public bool IsFeatured { get; set; } = false;
+        public bool? IsFeatured { get; set; } = false;
     }
 }

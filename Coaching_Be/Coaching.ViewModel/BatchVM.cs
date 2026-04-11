@@ -8,8 +8,8 @@ namespace Coaching.ViewModel
         [Required] public int CourseId { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
-        public int TotalSeats { get; set; }
-        public string Status { get; set; } = "Upcoming";
+        public int? TotalSeats { get; set; }
+        public string? Status { get; set; } = "Upcoming";
     }
 
     public class BatchResponseVM
@@ -20,9 +20,9 @@ namespace Coaching.ViewModel
         public string CourseName { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
-        public int TotalSeats { get; set; }
+        public int? TotalSeats { get; set; }
         public int FilledSeats { get; set; }
-        public int AvailableSeats => TotalSeats - FilledSeats;
+        public int? AvailableSeats => TotalSeats - FilledSeats;
         public string Status { get; set; }
     }
 

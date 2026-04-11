@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Coaching.ViewModel;
 
 namespace Coaching.Services.Abstract

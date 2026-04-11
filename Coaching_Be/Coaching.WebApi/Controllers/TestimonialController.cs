@@ -1,5 +1,8 @@
+using System;
+using System.Threading.Tasks;
 using Coaching.Core.Helper;
 using Coaching.Core.Serilog;
+using Coaching.DataModel.Model;
 using Coaching.DataModel.Model.Common;
 using Coaching.Services.Abstract;
 using Coaching.ViewModel;
@@ -63,7 +66,7 @@ namespace Coaching.WebApi.Controllers
         }
 
         [HttpPost, Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Create([FromBody] TestimonialRequestVM request)
+        public async Task<IActionResult> Create([FromForm] TestimonialRequestVM request)
         {
             try
             {
@@ -83,7 +86,7 @@ namespace Coaching.WebApi.Controllers
         }
 
         [HttpPut("{id}"), Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Update(int id, [FromBody] TestimonialRequestVM request)
+        public async Task<IActionResult> Update(int id, [FromForm] TestimonialRequestVM request)
         {
             try
             {

@@ -4,24 +4,30 @@ import { UserInfo } from "@/types";
 
 interface AuthContextType {
   user: UserInfo | null;
+  isAdmin: boolean;
+  hydrated: boolean;
   login: (user: UserInfo) => void;
   logout: () => void;
-  isAdmin: boolean;
 }
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
+  isAdmin: false,
+  hydrated: false,
   login: () => {},
   logout: () => {},
-  isAdmin: false,
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserInfo | null>(null);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem("pcc_user");
-    if (stored) setUser(JSON.parse(stored));
+    try {
+      const stored = localStorage.getItem("pcc_user");
+      if (stored) setUser(JSON.parse(stored));
+    } catch {}
+    setHydrated(true);
   }, []);
 
   const login = (userData: UserInfo) => {
@@ -39,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const isAdmin = user?.userRoles?.includes("Admin") ?? false;
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAdmin }}>
+    <AuthContext.Provider value={{ user, isAdmin, hydrated, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

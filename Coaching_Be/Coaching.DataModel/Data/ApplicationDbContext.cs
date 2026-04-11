@@ -16,6 +16,8 @@ namespace Coaching.DataModel.Data
         public DbSet<Testimonial> Testimonials { get; set; }
         public DbSet<ContactQuery> ContactQueries { get; set; }
         public DbSet<SiteSettings> SiteSettings { get; set; }
+        public DbSet<StudyMaterial> StudyMaterials { get; set; }
+        public DbSet<DoubtQuery> DoubtQueries { get; set; }
 
         //protected override void OnModelCreating(ModelBuilder builder)
         //{
