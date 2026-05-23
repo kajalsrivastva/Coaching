@@ -2,11 +2,21 @@
 import Link from "next/link";
 import { Phone, MapPin, Mail, Facebook, Youtube, Instagram } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 export default function Footer() {
   const { isAdmin } = useAuth();
+  const { settings } = useSiteSettings();
 
   if (isAdmin) return null;
+
+  const contactPhone = settings.contact_phone || "9934457741";
+  const contactEmail = settings.contact_email || "info@pcccoaching.com";
+  const contactAddress = settings.contact_address || "Ramnagar, Bihar";
+  const brandName = settings.brand_name || "PCC";
+  const brandFullName = settings.brand_full_name || "Premier Coaching Centre";
+  const teacherName = settings.teacher_name || "Subodh Srivastava Sir";
+  const aboutDescription = settings.about_description || "Subodh Srivastava Sir के मार्गदर्शन में Physics & Math में सफलता का परचम लहराएं। Ramnagar क्षेत्र का सर्वश्रेष्ठ कोचिंग संस्थान।";
 
   return (
     <footer className="bg-primary-dark text-white">
@@ -15,15 +25,15 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-3 mb-4">
             <div className="bg-white rounded-xl w-10 h-10 flex items-center justify-center">
-              <span className="text-primary font-black text-lg">PCC</span>
+              <span className="text-primary font-black text-lg">{brandName}</span>
             </div>
             <div>
-              <p className="font-black text-xl leading-none">PCC</p>
-              <p className="text-[10px] text-blue-300 font-bold uppercase tracking-wider">Premier Coaching Centre</p>
+              <p className="font-black text-xl leading-none">{brandName}</p>
+              <p className="text-[10px] text-blue-300 font-bold uppercase tracking-wider">{brandFullName}</p>
             </div>
           </div>
           <p className="text-blue-200 text-sm">
-            Subodh Srivastava Sir के मार्गदर्शन में Physics & Math में सफलता का परचम लहराएं। Ramnagar क्षेत्र का सर्वश्रेष्ठ कोचिंग संस्थान।
+            {aboutDescription}
           </p>
           <div className="flex gap-3 mt-4">
             <a href="#" aria-label="Facebook" className="hover:text-gold transition-colors"><Facebook size={20} /></a>
@@ -64,22 +74,22 @@ export default function Footer() {
           <ul className="space-y-3 text-blue-200 text-sm">
             <li className="flex items-center gap-2">
               <Phone size={16} className="text-accent" />
-              <a href="tel:9934457741" className="hover:text-white">9934457741</a>
+              <a href={`tel:${contactPhone}`} className="hover:text-white">{contactPhone}</a>
             </li>
             <li className="flex items-start gap-2">
               <MapPin size={16} className="text-accent mt-0.5" />
-              <span>Ramnagar, Bihar</span>
+              <span>{contactAddress}</span>
             </li>
             <li className="flex items-center gap-2">
               <Mail size={16} className="text-accent" />
-              <a href="mailto:info@pcccoaching.com" className="hover:text-white">info@pcccoaching.com</a>
+              <a href={`mailto:${contactEmail}`} className="hover:text-white">{contactEmail}</a>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-blue-800 text-center py-4 text-blue-300 text-sm">
-        © {new Date().getFullYear()} PCC - Subodh Sir. All rights reserved.
+        © {new Date().getFullYear()} {brandName} - {teacherName}. All rights reserved.
       </div>
     </footer>
   );

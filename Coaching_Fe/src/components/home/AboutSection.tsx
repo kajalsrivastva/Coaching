@@ -1,8 +1,6 @@
 "use client";
 import { CheckCircle, User, Award, GraduationCap, Users } from "lucide-react";
-import { useEffect, useState } from "react";
-import api, { endpoints } from "@/lib/api";
-import { SiteSetting } from "@/types";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 const defaultHighlights = [
   "10+ वर्षों का अनुभव Physics & Math पढ़ाने का",
@@ -14,21 +12,7 @@ const defaultHighlights = [
 ];
 
 export default function AboutSection() {
-  const [settings, setSettings] = useState<Record<string, string>>({});
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const res = await api.get(endpoints.siteSettings.list);
-        const data: SiteSetting[] = res.data.responseData ?? [];
-        const map: Record<string, string> = {};
-        data.forEach(s => map[s.settingKey] = s.settingValue);
-        setSettings(map);
-      } catch { } finally { setLoading(false); }
-    };
-    fetchSettings();
-  }, []);
+  const { settings } = useSiteSettings();
 
   const teacherName = settings.teacher_name || "Subodh Srivastava Sir";
   const teacherPhoto = settings.teacher_photo || "";
@@ -36,9 +20,19 @@ export default function AboutSection() {
   const teacherStudents = settings.teacher_students || "500+";
   const teacherResults = settings.teacher_results || "95%";
   const aboutText = settings.about_text || "PCC (Premier Coaching Centre) Ramnagar क्षेत्र का सबसे भरोसेमंद coaching institute है। Subodh Srivastava Sir के मार्गदर्शन में सैकड़ों छात्रों ने अपने सपने पूरे किए हैं। हमारी teaching methodology concept-based है जो students को deep understanding देती है।";
+  const contactPhone = settings.contact_phone || "9934457741";
   
   const highlightsStr = settings.about_highlights || "";
   const highlights = highlightsStr ? highlightsStr.split("|") : defaultHighlights;
+
+  // Resolve image absolute URL from backend if it is relative
+  const getAbsoluteUrl = (path?: string) => {
+    if (!path) return "";
+    if (path.startsWith("http") || path.startsWith("data:")) return path;
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://localhost:7133/api";
+    const baseUrl = apiUrl.replace("/api", "");
+    return `${baseUrl}${path}`;
+  };
 
   return (
     <section className="py-24 bg-white overflow-hidden">
@@ -53,7 +47,7 @@ export default function AboutSection() {
             <div className="relative bg-white rounded-[3rem] p-4 shadow-2xl shadow-gray-200 border border-gray-100 group-hover:scale-[1.01] transition-all duration-500">
               <div className="aspect-[4/5] bg-gray-50 rounded-[2.5rem] overflow-hidden relative border-4 border-white shadow-inner">
                 {teacherPhoto ? (
-                  <img src={teacherPhoto} alt={teacherName} className="w-full h-full object-cover" />
+                  <img src={getAbsoluteUrl(teacherPhoto)} alt={teacherName} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center bg-primary/5">
                     <User size={80} className="text-primary/10" />
@@ -118,8 +112,8 @@ export default function AboutSection() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:9934457741" className="btn-primary px-8 py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 flex items-center justify-center gap-3 group">
-                Call Now: 9934457741
+              <a href={`tel:${contactPhone}`} className="btn-primary px-8 py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 flex items-center justify-center gap-3 group">
+                Call Now: {contactPhone}
                 <div className="w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center group-hover:rotate-12 transition-transform">
                   <CheckCircle size={14} />
                 </div>

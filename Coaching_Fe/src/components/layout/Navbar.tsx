@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu, X, Phone, LogIn, LogOut, LayoutDashboard, UserCircle, User, Lock, ChevronDown } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -17,8 +18,15 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { user, isAdmin, logout } = useAuth();
+  const { settings } = useSiteSettings();
   const router = useRouter();
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const notificationText = settings.site_notification || "";
+  const contactPhone = settings.contact_phone || "9934457741";
+  const teacherName = settings.teacher_name || "Subodh Srivastava Sir";
+  const brandName = settings.brand_name || "PCC";
+  const brandFullName = settings.brand_full_name || "Premier Coaching Centre";
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -39,20 +47,45 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-primary shadow-lg">
+      {/* Dynamic Announcement Banner Marquee */}
+      {notificationText && !isAdmin && (
+        <div className="bg-gradient-to-r from-gold via-yellow-400 to-gold text-primary py-2 px-4 font-black text-xs md:text-sm shadow-inner relative overflow-hidden border-b border-gold/10 flex items-center">
+          <style>{`
+            @keyframes marquee {
+              0% { transform: translateX(100%); }
+              100% { transform: translateX(-100%); }
+            }
+            .animate-marquee-smooth {
+              display: inline-block;
+              white-space: nowrap;
+              animation: marquee 25s linear infinite;
+            }
+            .animate-marquee-smooth:hover {
+              animation-play-state: paused;
+            }
+          `}</style>
+          <div className="w-full overflow-hidden whitespace-nowrap relative flex items-center">
+            <div className="animate-marquee-smooth uppercase tracking-wider cursor-pointer">
+              📢 &nbsp; {notificationText} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 📢 &nbsp; {notificationText}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-4 group">
           <div className="bg-white rounded-2xl w-14 h-14 flex items-center justify-center shadow-2xl group-hover:rotate-6 transition-all duration-500 flex-shrink-0 border-2 border-white/30 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="text-primary font-black text-3xl tracking-tighter relative z-10">PCC</span>
+            <span className="text-primary font-black text-3xl tracking-tighter relative z-10">{brandName}</span>
           </div>
           <div className="text-white flex flex-col justify-center border-l-2 border-white/10 pl-4 py-1">
-            <p className="font-black text-xl md:text-2xl leading-none tracking-tighter uppercase group-hover:text-gold transition-all duration-300">
-              Premier <span className="text-gold group-hover:text-white transition-colors">Coaching</span> Centre
+            <p className="font-black text-lg md:text-xl leading-none tracking-tighter uppercase group-hover:text-gold transition-all duration-300">
+              {brandFullName}
             </p>
             <p className="text-[10px] md:text-[11px] text-blue-200 font-bold uppercase tracking-[0.2em] mt-2 opacity-80 flex items-center gap-2">
               <span className="w-1.5 h-1.5 bg-gold rounded-full" />
-              Subodh Srivastava Sir · Physics & Math
+              {teacherName} · Physics & Math
             </p>
           </div>
         </Link>
@@ -76,11 +109,11 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           {!isAdmin && (
             <a
-              href="tel:9934457741"
+              href={`tel:${contactPhone}`}
               className="flex items-center gap-2 bg-accent text-white px-4 py-2 rounded-lg font-semibold hover:bg-accent-light transition-colors"
             >
               <Phone size={16} />
-              9934457741
+              {contactPhone}
             </a>
           )}
 
@@ -202,8 +235,8 @@ export default function Navbar() {
             </Link>
           ))}
           {!isAdmin && (
-            <a href="tel:9934457741" className="flex items-center gap-2 text-white mt-3 font-semibold">
-              <Phone size={16} /> 9934457741
+            <a href={`tel:${contactPhone}`} className="flex items-center gap-2 text-white mt-3 font-semibold">
+              <Phone size={16} /> {contactPhone}
             </a>
           )}
           <div className="mt-3 flex flex-col gap-2">

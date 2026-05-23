@@ -1,30 +1,16 @@
 "use client";
 import Link from "next/link";
 import { Phone, Star, Users, Award, ArrowRight, Play } from "lucide-react";
-import { useEffect, useState } from "react";
-import api, { endpoints } from "@/lib/api";
-import { SiteSetting } from "@/types";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 export default function HeroSection() {
-  const [settings, setSettings] = useState<Record<string, string>>({});
-
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const res = await api.get(endpoints.siteSettings.list);
-        const data: SiteSetting[] = res.data.responseData ?? [];
-        const map: Record<string, string> = {};
-        data.forEach(s => map[s.settingKey] = s.settingValue);
-        setSettings(map);
-      } catch { }
-    };
-    fetchSettings();
-  }, []);
+  const { settings } = useSiteSettings();
 
   const heroBadge = settings.hero_badge || "नया बैच शुरू हो रहा है - 2026";
   const heroTitle = settings.hero_title || "PCC - Subodh Srivastava Sir";
   const heroSubtitle = settings.hero_subtitle || "Class 10th & 12th Physics & Math के लिए सर्वश्रेष्ठ कोचिंग";
   const heroDescription = settings.hero_description || "प्रत्येक वर्ष की तरह इस वर्ष भी Ramnagar क्षेत्र में सफलता का परचम लहराने के बाद, चलो साथ मिलकर सफलता के नए milestone स्थापित करें!";
+  const contactPhone = settings.contact_phone || "9934457741";
 
   return (
     <section className="bg-gradient-to-br from-primary via-primary-dark to-[#0a192f] text-white min-h-[95vh] flex items-center relative overflow-hidden">
@@ -62,13 +48,13 @@ export default function HeroSection() {
               <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </Link>
             <a
-              href="tel:9934457741"
+              href={`tel:${contactPhone}`}
               className="group flex items-center gap-4 bg-white/5 backdrop-blur-xl border border-white/10 text-white px-8 py-5 rounded-[2rem] font-bold hover:bg-white/10 transition-all"
             >
               <div className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center group-hover:bg-primary transition-colors">
                 <Phone size={18} />
               </div>
-              9934457741
+              {contactPhone}
             </a>
           </div>
 

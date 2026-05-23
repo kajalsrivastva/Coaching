@@ -4,6 +4,7 @@ import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { AuthProvider } from "@/context/AuthContext";
+import { SiteSettingsProvider } from "@/context/SiteSettingsContext";
 
 export const metadata: Metadata = {
   title: "PCC - Subodh Sir | Online Coaching for Class 11th Physics & Math",
@@ -26,10 +27,12 @@ export default function RootLayout({
     <html lang="hi">
       <body>
         <AuthProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <Toaster position="top-right" />
+          <SiteSettingsProvider>
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+            <Toaster position="top-right" />
+          </SiteSettingsProvider>
         </AuthProvider>
       </body>
     </html>
