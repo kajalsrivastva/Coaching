@@ -30,7 +30,7 @@ export default function AdminBatchesPage() {
       const payload = { 
         ...form, 
         courseId: Number(form.courseId), 
-        totalSeats: form.totalSeats === "" || form.totalSeats === 0 ? null : Number(form.totalSeats),
+        totalSeats: !form.totalSeats || form.totalSeats === 0 ? null : Number(form.totalSeats),
         endDate: form.endDate === "" ? null : form.endDate
       };
       if (editId) {

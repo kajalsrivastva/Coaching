@@ -3,10 +3,26 @@ import Link from "next/link";
 import { Phone, MapPin, Mail, Facebook, Youtube, Instagram } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
+import { useEffect, useState } from "react";
+import api, { endpoints } from "@/lib/api";
+import { Course } from "@/types";
 
 export default function Footer() {
   const { isAdmin } = useAuth();
   const { settings } = useSiteSettings();
+  const [courses, setCourses] = useState<Course[]>([]);
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const res = await api.get(endpoints.courses.list);
+        setCourses(res.data.responseData ?? []);
+      } catch { }
+    };
+    if (!isAdmin) {
+      fetchCourses();
+    }
+  }, [isAdmin]);
 
   if (isAdmin) return null;
 
@@ -17,6 +33,14 @@ export default function Footer() {
   const brandFullName = settings.brand_full_name || "Premier Coaching Centre";
   const teacherName = settings.teacher_name || "Subodh Srivastava Sir";
   const aboutDescription = settings.about_description || "Subodh Srivastava Sir के मार्गदर्शन में Physics & Math में सफलता का परचम लहराएं। Ramnagar क्षेत्र का सर्वश्रेष्ठ कोचिंग संस्थान।";
+
+  const defaultFooterCourses = [
+    "Class 11th Physics",
+    "Class 11th Mathematics",
+    "Class 12th Physics",
+    "Class 12th Mathematics",
+    "JEE Foundation"
+  ];
 
   return (
     <footer className="bg-primary-dark text-white">
@@ -60,11 +84,19 @@ export default function Footer() {
         <div>
           <h3 className="font-bold text-lg mb-4 text-gold">Courses</h3>
           <ul className="space-y-2 text-blue-200 text-sm">
-            <li>Class 11th Physics</li>
-            <li>Class 11th Mathematics</li>
-            <li>Class 12th Physics</li>
-            <li>Class 12th Mathematics</li>
-            <li>JEE Foundation</li>
+            {courses.length > 0 ? (
+              courses.slice(0, 5).map((course) => (
+                <li key={course.id}>
+                  <Link href="/courses" className="hover:text-white transition-colors">
+                    {course.title}
+                  </Link>
+                </li>
+              ))
+            ) : (
+              defaultFooterCourses.map((c, idx) => (
+                <li key={idx}>{c}</li>
+              ))
+            )}
           </ul>
         </div>
 

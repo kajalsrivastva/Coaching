@@ -4,9 +4,13 @@ import { Phone, Calendar } from "lucide-react";
 import { useEffect, useState } from "react";
 import api, { endpoints } from "@/lib/api";
 import { Course, Batch } from "@/types";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 export default function CTABanner() {
   const [latestBatch, setLatestBatch] = useState<Batch | null>(null);
+  const { settings } = useSiteSettings();
+
+  const contactPhone = settings.contact_phone || "9934457741";
 
   useEffect(() => {
     const fetchLatestBatch = async () => {
@@ -49,11 +53,11 @@ export default function CTABanner() {
             अभी Seat Book करें
           </Link>
           <a
-            href="tel:9934457741"
+            href={`tel:${contactPhone}`}
             className="flex items-center gap-2 border-2 border-white text-white font-bold px-8 py-4 rounded-xl hover:bg-white/10 transition-colors text-lg"
           >
             <Phone size={20} />
-            Call: 9934457741
+            Call: {contactPhone}
           </a>
         </div>
       </div>

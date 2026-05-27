@@ -2,10 +2,16 @@
 import { useState } from "react";
 import { Phone, MapPin, Mail, Send } from "lucide-react";
 import toast from "react-hot-toast";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 export default function ContactSection() {
+  const { settings } = useSiteSettings();
   const [form, setForm] = useState({ name: "", phone: "", message: "" });
   const [loading, setLoading] = useState(false);
+
+  const contactPhone = settings.contact_phone || "9934457741";
+  const contactEmail = settings.contact_email || "info@pcccoaching.com";
+  const contactAddress = settings.contact_address || "Ramnagar, Bihar";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,8 +54,8 @@ export default function ContactSection() {
               </div>
               <div>
                 <p className="font-semibold text-gray-800">Phone</p>
-                <a href="tel:9934457741" className="text-primary hover:underline text-lg font-bold">
-                  9934457741
+                <a href={`tel:${contactPhone}`} className="text-primary hover:underline text-lg font-bold">
+                  {contactPhone}
                 </a>
               </div>
             </div>
@@ -59,7 +65,7 @@ export default function ContactSection() {
               </div>
               <div>
                 <p className="font-semibold text-gray-800">Location</p>
-                <p className="text-gray-500">Ramnagar, Bihar</p>
+                <p className="text-gray-500">{contactAddress}</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -68,8 +74,8 @@ export default function ContactSection() {
               </div>
               <div>
                 <p className="font-semibold text-gray-800">Email</p>
-                <a href="mailto:info@pcccoaching.com" className="text-primary hover:underline">
-                  info@pcccoaching.com
+                <a href={`mailto:${contactEmail}`} className="text-primary hover:underline">
+                  {contactEmail}
                 </a>
               </div>
             </div>

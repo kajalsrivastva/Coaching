@@ -2,7 +2,7 @@ import axios from "axios";
 
 // axios@1.15.0 - safe pinned version (1.14.1 was compromised in March 2026 supply chain attack)
 const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5133/api",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5166/api",
   headers: {
     "Content-Type": "application/json",
   },

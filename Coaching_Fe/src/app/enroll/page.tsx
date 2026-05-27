@@ -1,10 +1,12 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import toast from "react-hot-toast";
 import { Batch } from "@/types";
+import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 const schema = z.object({
   studentName: z.string().min(2, "Name required"),
@@ -21,9 +23,13 @@ type FormData = z.infer<typeof schema>;
 export default function EnrollPage() {
   const [submitted, setSubmitted] = useState(false);
   const [batches, setBatches] = useState<Batch[]>([]);
+  const { settings } = useSiteSettings();
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormData>({
     resolver: zodResolver(schema),
   });
+
+  const contactPhone = settings.contact_phone || "9934457741";
+  const notificationText = settings.site_notification || "नया बैच 2 अप्रैल 2026 से शुरू हो रहा है!";
 
   useEffect(() => {
     fetch(`${process.env.NEXT_PUBLIC_API_URL}/batch`)
@@ -47,7 +53,7 @@ export default function EnrollPage() {
         toast.error(result.responseMessage || "Submission failed.");
       }
     } catch {
-      toast.error("Failed. Please try again or call 9934457741.");
+      toast.error(`Failed. Please try again or call ${contactPhone}.`);
     }
   };
 
@@ -59,9 +65,9 @@ export default function EnrollPage() {
           <h2 className="text-2xl font-bold text-primary mb-2">Enrollment Submitted!</h2>
           <p className="text-gray-500 mb-4">
             हम जल्द ही आपसे contact करेंगे। <br />
-            किसी भी query के लिए call करें: <strong>9934457741</strong>
+            किसी भी query के लिए call करें: <strong>{contactPhone}</strong>
           </p>
-          <a href="/" className="btn-primary inline-block">Back to Home</a>
+          <Link href="/" className="btn-primary inline-block">Back to Home</Link>
         </div>
       </div>
     );
@@ -72,7 +78,7 @@ export default function EnrollPage() {
       <div className="max-w-2xl mx-auto px-4">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-black text-primary">Enrollment Form</h1>
-          <p className="text-gray-500 mt-2">Class 11th New Batch - Starting 02 April 2026</p>
+          <p className="text-gray-500 mt-2">{notificationText}</p>
         </div>
 
         <div className="card">

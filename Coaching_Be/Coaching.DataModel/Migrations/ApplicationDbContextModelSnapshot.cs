@@ -643,6 +643,12 @@ namespace Coaching.DataModel.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("BiologyScore")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ChemistryScore")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ClassYear")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -658,8 +664,17 @@ namespace Coaching.DataModel.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("CustomScoresJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("DisplayOrder")
                         .HasColumnType("int");
+
+                    b.Property<string>("EnglishScore")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HindiScore")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ImageUrl")
                         .HasMaxLength(500)
@@ -686,6 +701,15 @@ namespace Coaching.DataModel.Migrations
 
                     b.Property<int?>("Rating")
                         .HasColumnType("int");
+
+                    b.Property<string>("SanskritScore")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ScienceScore")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SocialSciScore")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("StudentName")
                         .HasMaxLength(200)

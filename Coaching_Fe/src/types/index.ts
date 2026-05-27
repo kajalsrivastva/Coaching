@@ -42,6 +42,14 @@ export interface Testimonial {
   physicsScore?: string;
   mathScore?: string;
   totalScore?: string;
+  chemistryScore?: string;
+  biologyScore?: string;
+  englishScore?: string;
+  hindiScore?: string;
+  scienceScore?: string;
+  socialSciScore?: string;
+  sanskritScore?: string;
+  customScoresJson?: string;
   content: string;
   rating: number;
   displayOrder: number;

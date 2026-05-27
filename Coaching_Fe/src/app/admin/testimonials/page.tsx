@@ -11,10 +11,18 @@ const emptyForm = {
   physicsScore: "", 
   mathScore: "", 
   totalScore: "", 
+  chemistryScore: "",
+  biologyScore: "",
+  englishScore: "",
+  hindiScore: "",
+  scienceScore: "",
+  socialSciScore: "",
+  sanskritScore: "",
+  customScoresJson: "",
   content: "", 
   rating: 5, 
   displayOrder: 0, 
-  isFeatured: false, 
+  isFeatured: true, 
   photo: null as File | null 
 };
 
@@ -24,6 +32,169 @@ export default function AdminTestimonialsPage() {
   const [editId, setEditId] = useState<number | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [preview, setPreview] = useState<string | null>(null);
+
+  const [class10Marks, setClass10Marks] = useState({ math: "", science: "", socialSci: "", english: "", hindi: "", sanskrit: "" });
+  const [class12Marks, setClass12Marks] = useState({ physics: "", chemistry: "", math: "", biology: "", english: "" });
+  const [customClass, setCustomClass] = useState("");
+  const [selectedClassType, setSelectedClassType] = useState("");
+  const [genericMarks, setGenericMarks] = useState({ sub1: "", sub2: "", sub3: "", sub4: "", sub5: "" });
+
+  const parseScore = (scoreStr: string) => {
+    if (!scoreStr) return "";
+    const match = scoreStr.match(/\d+/);
+    return match ? match[0] : scoreStr;
+  };
+
+  useEffect(() => {
+    const selectedClass = form.classYear.split(',')[0];
+    const isSchoolClass = ["Class 8th", "Class 9th", "Class 10th"].includes(selectedClass);
+    const isCollegeClass = ["Class 11th", "Class 12th", "JEE/NEET"].includes(selectedClass);
+
+    if (isSchoolClass) {
+      const marks = [
+        class10Marks.math,
+        class10Marks.science,
+        class10Marks.socialSci,
+        class10Marks.english,
+        class10Marks.hindi,
+        class10Marks.sanskrit
+      ].map(v => parseFloat(v)).filter(v => !isNaN(v));
+
+      const count = [
+        class10Marks.math,
+        class10Marks.science,
+        class10Marks.socialSci,
+        class10Marks.english,
+        class10Marks.hindi,
+        class10Marks.sanskrit
+      ].filter(v => v !== "").length;
+
+      if (marks.length > 0) {
+        const sum = marks.reduce((a, b) => a + b, 0);
+        const totalPossible = count * 100;
+        const percentage = ((sum / totalPossible) * 100).toFixed(1);
+        setForm(f => ({
+          ...f,
+          totalScore: `${sum}/${totalPossible} (${percentage}%)`,
+          mathScore: class10Marks.math ? `${class10Marks.math}/100` : "",
+          scienceScore: class10Marks.science ? `${class10Marks.science}/100` : "",
+          socialSciScore: class10Marks.socialSci ? `${class10Marks.socialSci}/100` : "",
+          englishScore: class10Marks.english ? `${class10Marks.english}/100` : "",
+          hindiScore: class10Marks.hindi ? `${class10Marks.hindi}/100` : "",
+          sanskritScore: class10Marks.sanskrit ? `${class10Marks.sanskrit}/100` : "",
+          
+          physicsScore: "",
+          chemistryScore: "",
+          biologyScore: "",
+          customScoresJson: ""
+        }));
+      } else {
+        setForm(f => ({ 
+          ...f, 
+          totalScore: "", mathScore: "", scienceScore: "", socialSciScore: "", 
+          englishScore: "", hindiScore: "", sanskritScore: "",
+          physicsScore: "", chemistryScore: "", biologyScore: "", customScoresJson: "" 
+        }));
+      }
+    } else if (isCollegeClass) {
+      const marks = [
+        class12Marks.physics,
+        class12Marks.chemistry,
+        class12Marks.math,
+        class12Marks.biology,
+        class12Marks.english
+      ].map(v => parseFloat(v)).filter(v => !isNaN(v));
+
+      const count = [
+        class12Marks.physics,
+        class12Marks.chemistry,
+        class12Marks.math,
+        class12Marks.biology,
+        class12Marks.english
+      ].filter(v => v !== "").length;
+
+      if (marks.length > 0) {
+        const sum = marks.reduce((a, b) => a + b, 0);
+        const totalPossible = count * 100;
+        const percentage = ((sum / totalPossible) * 100).toFixed(1);
+        setForm(f => ({
+          ...f,
+          totalScore: `${sum}/${totalPossible} (${percentage}%)`,
+          physicsScore: class12Marks.physics ? `${class12Marks.physics}/100` : "",
+          chemistryScore: class12Marks.chemistry ? `${class12Marks.chemistry}/100` : "",
+          mathScore: class12Marks.math ? `${class12Marks.math}/100` : "",
+          biologyScore: class12Marks.biology ? `${class12Marks.biology}/100` : "",
+          englishScore: class12Marks.english ? `${class12Marks.english}/100` : "",
+          
+          scienceScore: "",
+          socialSciScore: "",
+          hindiScore: "",
+          sanskritScore: "",
+          customScoresJson: ""
+        }));
+      } else {
+        setForm(f => ({ 
+          ...f, 
+          totalScore: "", physicsScore: "", chemistryScore: "", mathScore: "", 
+          biologyScore: "", englishScore: "",
+          scienceScore: "", socialSciScore: "", hindiScore: "", sanskritScore: "", customScoresJson: "" 
+        }));
+      }
+    } else if (selectedClass) {
+      const marks = [
+        genericMarks.sub1,
+        genericMarks.sub2,
+        genericMarks.sub3,
+        genericMarks.sub4,
+        genericMarks.sub5
+      ].map(v => parseFloat(v)).filter(v => !isNaN(v));
+
+      const count = [
+        genericMarks.sub1,
+        genericMarks.sub2,
+        genericMarks.sub3,
+        genericMarks.sub4,
+        genericMarks.sub5
+      ].filter(v => v !== "").length;
+
+      if (marks.length > 0) {
+        const sum = marks.reduce((a, b) => a + b, 0);
+        const totalPossible = count * 100;
+        const percentage = ((sum / totalPossible) * 100).toFixed(1);
+        
+        const customObj = {
+          "Subject 1": genericMarks.sub1,
+          "Subject 2": genericMarks.sub2,
+          "Subject 3": genericMarks.sub3,
+          "Subject 4": genericMarks.sub4,
+          "Subject 5": genericMarks.sub5,
+        };
+
+        setForm(f => ({
+          ...f,
+          totalScore: `${sum}/${totalPossible} (${percentage}%)`,
+          customScoresJson: JSON.stringify(customObj),
+          
+          physicsScore: "",
+          mathScore: "",
+          chemistryScore: "",
+          biologyScore: "",
+          englishScore: "",
+          hindiScore: "",
+          scienceScore: "",
+          socialSciScore: "",
+          sanskritScore: ""
+        }));
+      } else {
+        setForm(f => ({ 
+          ...f, 
+          totalScore: "", customScoresJson: "",
+          physicsScore: "", mathScore: "", chemistryScore: "", biologyScore: "", 
+          englishScore: "", hindiScore: "", scienceScore: "", socialSciScore: "", sanskritScore: "" 
+        }));
+      }
+    }
+  }, [class10Marks, class12Marks, genericMarks, form.classYear.split(',')[0]]);
 
   const fetchTestimonials = async () => {
     try {
@@ -51,6 +222,14 @@ export default function AdminTestimonialsPage() {
       if (form.physicsScore) formData.append("physicsScore", form.physicsScore);
       if (form.mathScore) formData.append("mathScore", form.mathScore);
       if (form.totalScore) formData.append("totalScore", form.totalScore);
+      if (form.chemistryScore) formData.append("chemistryScore", form.chemistryScore);
+      if (form.biologyScore) formData.append("biologyScore", form.biologyScore);
+      if (form.englishScore) formData.append("englishScore", form.englishScore);
+      if (form.hindiScore) formData.append("hindiScore", form.hindiScore);
+      if (form.scienceScore) formData.append("scienceScore", form.scienceScore);
+      if (form.socialSciScore) formData.append("socialSciScore", form.socialSciScore);
+      if (form.sanskritScore) formData.append("sanskritScore", form.sanskritScore);
+      if (form.customScoresJson) formData.append("customScoresJson", form.customScoresJson);
       if (form.content) formData.append("content", form.content);
       
       formData.append("rating", (form.rating || 5).toString());
@@ -71,6 +250,11 @@ export default function AdminTestimonialsPage() {
         toast.success("Created!");
       }
       setShowForm(false); setEditId(null); setForm(emptyForm); setPreview(null);
+      setClass10Marks({ math: "", science: "", socialSci: "", english: "", hindi: "", sanskrit: "" });
+      setClass12Marks({ physics: "", chemistry: "", math: "", biology: "", english: "" });
+      setCustomClass("");
+      setSelectedClassType("");
+      setGenericMarks({ sub1: "", sub2: "", sub3: "", sub4: "", sub5: "" });
       fetchTestimonials();
     } catch { toast.error("Failed. Please ensure all fields are correct."); }
   };
@@ -88,7 +272,17 @@ export default function AdminTestimonialsPage() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-black text-gray-800 tracking-tight">Toppers & Testimonials ({testimonials.length})</h1>
-        <button onClick={() => { setShowForm(true); setEditId(null); setForm(emptyForm); setPreview(null); }} className="btn-primary flex items-center gap-2">
+        <button onClick={() => { 
+          setShowForm(true); 
+          setEditId(null); 
+          setForm(emptyForm); 
+          setPreview(null); 
+          setClass10Marks({ math: "", science: "", socialSci: "", english: "", hindi: "", sanskrit: "" });
+          setClass12Marks({ physics: "", chemistry: "", math: "", biology: "", english: "" });
+          setCustomClass("");
+          setSelectedClassType("");
+          setGenericMarks({ sub1: "", sub2: "", sub3: "", sub4: "", sub5: "" });
+        }} className="btn-primary flex items-center gap-2">
           <Plus size={18} /> Add New Student Record
         </button>
       </div>
@@ -109,16 +303,44 @@ export default function AdminTestimonialsPage() {
                 <label className="block text-sm font-semibold text-gray-700 mb-2">Class *</label>
                 <select 
                   required 
-                  value={form.classYear.split(',')[0]} 
-                  onChange={(e) => setForm({ ...form, classYear: `${e.target.value}${form.classYear.includes(',') ? ',' + form.classYear.split(',')[1] : ''}` })}
+                  value={selectedClassType} 
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setSelectedClassType(val);
+                    if (val !== "Other") {
+                      setForm(f => ({ ...f, classYear: `${val}${f.classYear.includes(',') ? ',' + f.classYear.split(',')[1] : ''}` }));
+                    } else {
+                      setForm(f => ({ ...f, classYear: `${customClass}${f.classYear.includes(',') ? ',' + f.classYear.split(',')[1] : ''}` }));
+                    }
+                  }}
                   className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm bg-white"
                 >
                   <option value="">-- Select Class --</option>
+                  <option value="Class 8th">Class 8th</option>
+                  <option value="Class 9th">Class 9th</option>
                   <option value="Class 10th">Class 10th</option>
+                  <option value="Class 11th">Class 11th</option>
                   <option value="Class 12th">Class 12th</option>
                   <option value="JEE/NEET">JEE/NEET</option>
+                  <option value="Other">Other (Type Custom Class)</option>
                 </select>
               </div>
+              {selectedClassType === "Other" && (
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Specify Custom Class *</label>
+                  <input 
+                    required 
+                    value={customClass} 
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setCustomClass(val);
+                      setForm(f => ({ ...f, classYear: `${val}${f.classYear.includes(',') ? ',' + f.classYear.split(',')[1] : ''}` }));
+                    }} 
+                    placeholder="e.g. B.Sc. Physics" 
+                    className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm" 
+                  />
+                </div>
+              )}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">Exam Year</label>
                 <input 
@@ -130,18 +352,113 @@ export default function AdminTestimonialsPage() {
               </div>
             </div>
 
+            {/* School Class Subject Scores (8th, 9th, 10th) */}
+            {["Class 8th", "Class 9th", "Class 10th"].includes(form.classYear.split(',')[0]) && (
+              <div className="bg-gray-50/50 rounded-2xl p-6 border border-gray-100 space-y-4">
+                <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Subject Scores ({form.classYear.split(',')[0]})</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Mathematics</label>
+                    <input type="number" value={class10Marks.math} onChange={(e) => setClass10Marks({ ...class10Marks, math: e.target.value })} placeholder="e.g. 95" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Science</label>
+                    <input type="number" value={class10Marks.science} onChange={(e) => setClass10Marks({ ...class10Marks, science: e.target.value })} placeholder="e.g. 92" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Social Science</label>
+                    <input type="number" value={class10Marks.socialSci} onChange={(e) => setClass10Marks({ ...class10Marks, socialSci: e.target.value })} placeholder="e.g. 88" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">English</label>
+                    <input type="number" value={class10Marks.english} onChange={(e) => setClass10Marks({ ...class10Marks, english: e.target.value })} placeholder="e.g. 85" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Hindi</label>
+                    <input type="number" value={class10Marks.hindi} onChange={(e) => setClass10Marks({ ...class10Marks, hindi: e.target.value })} placeholder="e.g. 90" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Sanskrit/Other</label>
+                    <input type="number" value={class10Marks.sanskrit} onChange={(e) => setClass10Marks({ ...class10Marks, sanskrit: e.target.value })} placeholder="e.g. 94" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* College Class Subject Scores (11th, 12th, JEE/NEET) */}
+            {["Class 11th", "Class 12th", "JEE/NEET"].includes(form.classYear.split(',')[0]) && (
+              <div className="bg-gray-50/50 rounded-2xl p-6 border border-gray-100 space-y-4">
+                <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Subject Scores ({form.classYear.split(',')[0]})</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Physics</label>
+                    <input type="number" value={class12Marks.physics} onChange={(e) => setClass12Marks({ ...class12Marks, physics: e.target.value })} placeholder="e.g. 95" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Chemistry</label>
+                    <input type="number" value={class12Marks.chemistry} onChange={(e) => setClass12Marks({ ...class12Marks, chemistry: e.target.value })} placeholder="e.g. 92" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Mathematics</label>
+                    <input type="number" value={class12Marks.math} onChange={(e) => setClass12Marks({ ...class12Marks, math: e.target.value })} placeholder="e.g. 98" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Biology</label>
+                    <input type="number" value={class12Marks.biology} onChange={(e) => setClass12Marks({ ...class12Marks, biology: e.target.value })} placeholder="e.g. 90" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">English</label>
+                    <input type="number" value={class12Marks.english} onChange={(e) => setClass12Marks({ ...class12Marks, english: e.target.value })} placeholder="e.g. 88" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Custom Class Subject Scores */}
+            {selectedClassType === "Other" && (
+              <div className="bg-gray-50/50 rounded-2xl p-6 border border-gray-100 space-y-4">
+                <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">Subject Scores ({customClass || "Custom Class"})</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Subject 1 Marks</label>
+                    <input type="number" value={genericMarks.sub1} onChange={(e) => setGenericMarks({ ...genericMarks, sub1: e.target.value })} placeholder="e.g. 95" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Subject 2 Marks</label>
+                    <input type="number" value={genericMarks.sub2} onChange={(e) => setGenericMarks({ ...genericMarks, sub2: e.target.value })} placeholder="e.g. 92" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Subject 3 Marks</label>
+                    <input type="number" value={genericMarks.sub3} onChange={(e) => setGenericMarks({ ...genericMarks, sub3: e.target.value })} placeholder="e.g. 88" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Subject 4 Marks</label>
+                    <input type="number" value={genericMarks.sub4} onChange={(e) => setGenericMarks({ ...genericMarks, sub4: e.target.value })} placeholder="e.g. 85" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-gray-600 mb-1">Subject 5 Marks</label>
+                    <input type="number" value={genericMarks.sub5} onChange={(e) => setGenericMarks({ ...genericMarks, sub5: e.target.value })} placeholder="e.g. 90" className="w-full border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white shadow-sm" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {!form.classYear.split(',')[0] && (
+              <div className="bg-amber-50/50 rounded-2xl p-6 border border-amber-100 text-center">
+                <p className="text-sm font-semibold text-amber-700">Please select a Class first to enter subject scores.</p>
+              </div>
+            )}
+
+            {/* Total score box */}
             <div className="grid md:grid-cols-3 gap-6">
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Physics Score</label>
-                <input value={form.physicsScore} onChange={(e) => setForm({ ...form, physicsScore: e.target.value })} placeholder="e.g. 95/100" className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm" />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Math Score</label>
-                <input value={form.mathScore} onChange={(e) => setForm({ ...form, mathScore: e.target.value })} placeholder="e.g. 98/100" className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm" />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Total Score / %</label>
-                <input value={form.totalScore} onChange={(e) => setForm({ ...form, totalScore: e.target.value })} placeholder="e.g. 96.5%" className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm font-bold text-primary" />
+              <div className="md:col-span-2">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">Calculated Total Score & Percentage</label>
+                <input 
+                  readOnly 
+                  value={form.totalScore} 
+                  placeholder="Will auto-calculate as you enter marks above..." 
+                  className="w-full border-gray-200 rounded-xl px-4 py-3.5 text-sm bg-gray-50 font-black text-primary focus:outline-none cursor-not-allowed shadow-inner border border-primary/10" 
+                />
               </div>
             </div>
 
@@ -152,7 +469,7 @@ export default function AdminTestimonialsPage() {
                   <div className="relative group">
                     <div className="w-24 h-24 rounded-2xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center overflow-hidden">
                       {preview ? (
-                        <img src={preview} className="w-full h-full object-cover" />
+                        <img src={preview} alt="Preview" className="w-full h-full object-cover" />
                       ) : (
                         <Upload className="text-gray-300" size={24} />
                       )}
@@ -190,7 +507,11 @@ export default function AdminTestimonialsPage() {
 
             <div className="flex gap-4 pt-4 border-t border-gray-50">
               <button type="submit" className="btn-primary px-10 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">Save Record</button>
-              <button type="button" onClick={() => setShowForm(false)} className="px-8 py-3.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-50 transition-all">Cancel</button>
+              <button type="button" onClick={() => { 
+                setShowForm(false); 
+                setClass10Marks({ math: "", science: "", socialSci: "", english: "", hindi: "", sanskrit: "" });
+                setClass12Marks({ physics: "", chemistry: "", math: "", biology: "", english: "" });
+              }} className="px-8 py-3.5 bg-white border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-50 transition-all">Cancel</button>
             </div>
           </form>
         </div>
@@ -201,7 +522,7 @@ export default function AdminTestimonialsPage() {
           <table className="w-full text-sm">
             <thead className="bg-primary text-white">
               <tr>
-                {["Student", "Class & Year", "Physics", "Math", "Total", "Featured", "Actions"].map(h => (
+                {["Student", "Class & Year", "Subject Scores", "Total", "Featured", "Actions"].map(h => (
                   <th key={h} className="px-6 py-5 text-left font-bold uppercase tracking-wider text-[10px]">{h}</th>
                 ))}
               </tr>
@@ -222,8 +543,53 @@ export default function AdminTestimonialsPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 text-gray-600 font-medium">{t.classYear}</td>
-                  <td className="px-6 py-4 text-gray-500">{t.physicsScore || "-"}</td>
-                  <td className="px-6 py-4 text-gray-500">{t.mathScore || "-"}</td>
+                  <td className="px-6 py-4 text-gray-500 max-w-[320px] truncate">
+                    {(() => {
+                      const selectedClass = t.classYear?.split(',')[0] || "";
+                      const isSchoolClass = ["Class 8th", "Class 9th", "Class 10th"].includes(selectedClass);
+                      const isCollegeClass = ["Class 11th", "Class 12th", "JEE/NEET"].includes(selectedClass);
+                      
+                      const cleanMark = (val?: string) => {
+                        if (!val) return "";
+                        return val.split('/')[0];
+                      };
+
+                      if (isSchoolClass) {
+                        const parts = [];
+                        if (t.mathScore) parts.push(`Math: ${cleanMark(t.mathScore)}`);
+                        if (t.scienceScore) parts.push(`Sci: ${cleanMark(t.scienceScore)}`);
+                        if (t.socialSciScore) parts.push(`S.Sci: ${cleanMark(t.socialSciScore)}`);
+                        if (t.englishScore) parts.push(`Eng: ${cleanMark(t.englishScore)}`);
+                        if (t.hindiScore) parts.push(`Hin: ${cleanMark(t.hindiScore)}`);
+                        if (t.sanskritScore) parts.push(`Sans: ${cleanMark(t.sanskritScore)}`);
+                        return parts.join(", ") || "-";
+                      } else if (isCollegeClass) {
+                        const parts = [];
+                        if (t.physicsScore) parts.push(`Phy: ${cleanMark(t.physicsScore)}`);
+                        if (t.chemistryScore) parts.push(`Chem: ${cleanMark(t.chemistryScore)}`);
+                        if (t.mathScore) parts.push(`Math: ${cleanMark(t.mathScore)}`);
+                        if (t.biologyScore) parts.push(`Bio: ${cleanMark(t.biologyScore)}`);
+                        if (t.englishScore) parts.push(`Eng: ${cleanMark(t.englishScore)}`);
+                        return parts.join(", ") || "-";
+                      } else {
+                        if (t.customScoresJson) {
+                          try {
+                            const parsed = JSON.parse(t.customScoresJson);
+                            return Object.entries(parsed)
+                              .filter(([_, v]) => v)
+                              .map(([k, v]) => `${k}: ${v}`)
+                              .join(", ") || "-";
+                          } catch {
+                            return "-";
+                          }
+                        }
+                        const parts = [];
+                        if (t.physicsScore) parts.push(`Sub1: ${cleanMark(t.physicsScore)}`);
+                        if (t.mathScore) parts.push(`Sub2: ${cleanMark(t.mathScore)}`);
+                        return parts.join(", ") || "-";
+                      }
+                    })()}
+                  </td>
                   <td className="px-6 py-4 font-black text-primary">{t.totalScore || "-"}</td>
                   <td className="px-6 py-4">
                     {t.isFeatured ? (
@@ -236,12 +602,21 @@ export default function AdminTestimonialsPage() {
                     <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100">
                       <button 
                         onClick={() => { 
+                          const selectedClass = t.classYear?.split(',')[0] || "";
                           setForm({ 
                             studentName: t.studentName, 
                             classYear: t.classYear || "", 
                             physicsScore: t.physicsScore || "", 
                             mathScore: t.mathScore || "", 
                             totalScore: t.totalScore || "", 
+                            chemistryScore: t.chemistryScore || "",
+                            biologyScore: t.biologyScore || "",
+                            englishScore: t.englishScore || "",
+                            hindiScore: t.hindiScore || "",
+                            scienceScore: t.scienceScore || "",
+                            socialSciScore: t.socialSciScore || "",
+                            sanskritScore: t.sanskritScore || "",
+                            customScoresJson: t.customScoresJson || "",
                             content: t.content, 
                             rating: t.rating, 
                             displayOrder: t.displayOrder, 
@@ -251,6 +626,60 @@ export default function AdminTestimonialsPage() {
                           setEditId(t.id); 
                           setShowForm(true); 
                           setPreview(t.imageUrl ? `${process.env.NEXT_PUBLIC_API_URL?.replace("/api", "")}${t.imageUrl}` : null);
+
+                          const standardClasses = ["Class 8th", "Class 9th", "Class 10th", "Class 11th", "Class 12th", "JEE/NEET"];
+                          const isSchoolClass = ["Class 8th", "Class 9th", "Class 10th"].includes(selectedClass);
+                          const isCollegeClass = ["Class 11th", "Class 12th", "JEE/NEET"].includes(selectedClass);
+
+                          if (standardClasses.includes(selectedClass)) {
+                            setSelectedClassType(selectedClass);
+                            setCustomClass("");
+                          } else {
+                            setSelectedClassType("Other");
+                            setCustomClass(selectedClass);
+                          }
+
+                          if (isSchoolClass) {
+                            setClass10Marks({
+                              math: parseScore(t.mathScore || ""),
+                              science: parseScore(t.scienceScore || ""),
+                              socialSci: parseScore(t.socialSciScore || ""),
+                              english: parseScore(t.englishScore || ""),
+                              hindi: parseScore(t.hindiScore || ""),
+                              sanskrit: parseScore(t.sanskritScore || "")
+                            });
+                          } else if (isCollegeClass) {
+                            setClass12Marks({
+                              physics: parseScore(t.physicsScore || ""),
+                              chemistry: parseScore(t.chemistryScore || ""),
+                              math: parseScore(t.mathScore || ""),
+                              biology: parseScore(t.biologyScore || ""),
+                              english: parseScore(t.englishScore || "")
+                            });
+                          } else {
+                            if (t.customScoresJson) {
+                              try {
+                                const parsed = JSON.parse(t.customScoresJson);
+                                setGenericMarks({
+                                  sub1: parsed["Subject 1"] || "",
+                                  sub2: parsed["Subject 2"] || "",
+                                  sub3: parsed["Subject 3"] || "",
+                                  sub4: parsed["Subject 4"] || "",
+                                  sub5: parsed["Subject 5"] || ""
+                                });
+                              } catch {
+                                setGenericMarks({ sub1: "", sub2: "", sub3: "", sub4: "", sub5: "" });
+                              }
+                            } else {
+                              setGenericMarks({
+                                sub1: parseScore(t.physicsScore || ""),
+                                sub2: parseScore(t.mathScore || ""),
+                                sub3: "",
+                                sub4: "",
+                                sub5: ""
+                              });
+                            }
+                          }
                         }} 
                         className="p-2 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-100 border border-blue-100/50 shadow-sm"
                         title="Edit Record"

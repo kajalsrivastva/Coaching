@@ -24,6 +24,14 @@ namespace Coaching.Repositories.Concrete
                     PhysicsScore = t.PhysicsScore,
                     MathScore = t.MathScore,
                     TotalScore = t.TotalScore,
+                    ChemistryScore = t.ChemistryScore,
+                    BiologyScore = t.BiologyScore,
+                    EnglishScore = t.EnglishScore,
+                    HindiScore = t.HindiScore,
+                    ScienceScore = t.ScienceScore,
+                    SocialSciScore = t.SocialSciScore,
+                    SanskritScore = t.SanskritScore,
+                    CustomScoresJson = t.CustomScoresJson,
                     ImageUrl = t.ImageUrl,
                     Content = t.Content,
                     Rating = t.Rating,
@@ -46,6 +54,14 @@ namespace Coaching.Repositories.Concrete
                     PhysicsScore = t.PhysicsScore,
                     MathScore = t.MathScore,
                     TotalScore = t.TotalScore,
+                    ChemistryScore = t.ChemistryScore,
+                    BiologyScore = t.BiologyScore,
+                    EnglishScore = t.EnglishScore,
+                    HindiScore = t.HindiScore,
+                    ScienceScore = t.ScienceScore,
+                    SocialSciScore = t.SocialSciScore,
+                    SanskritScore = t.SanskritScore,
+                    CustomScoresJson = t.CustomScoresJson,
                     ImageUrl = t.ImageUrl,
                     Content = t.Content,
                     Rating = t.Rating,
@@ -64,6 +80,14 @@ namespace Coaching.Repositories.Concrete
                 PhysicsScore = request.PhysicsScore,
                 MathScore = request.MathScore,
                 TotalScore = request.TotalScore,
+                ChemistryScore = request.ChemistryScore,
+                BiologyScore = request.BiologyScore,
+                EnglishScore = request.EnglishScore,
+                HindiScore = request.HindiScore,
+                ScienceScore = request.ScienceScore,
+                SocialSciScore = request.SocialSciScore,
+                SanskritScore = request.SanskritScore,
+                CustomScoresJson = request.CustomScoresJson,
                 ImageUrl = imageUrl,
                 Content = request.Content,
                 Rating = request.Rating,
@@ -84,6 +108,14 @@ namespace Coaching.Repositories.Concrete
                 PhysicsScore = t.PhysicsScore,
                 MathScore = t.MathScore,
                 TotalScore = t.TotalScore,
+                ChemistryScore = t.ChemistryScore,
+                BiologyScore = t.BiologyScore,
+                EnglishScore = t.EnglishScore,
+                HindiScore = t.HindiScore,
+                ScienceScore = t.ScienceScore,
+                SocialSciScore = t.SocialSciScore,
+                SanskritScore = t.SanskritScore,
+                CustomScoresJson = t.CustomScoresJson,
                 ImageUrl = t.ImageUrl,
                 Content = t.Content,
                 Rating = t.Rating,
@@ -102,6 +134,14 @@ namespace Coaching.Repositories.Concrete
             t.PhysicsScore = request.PhysicsScore;
             t.MathScore = request.MathScore;
             t.TotalScore = request.TotalScore;
+            t.ChemistryScore = request.ChemistryScore;
+            t.BiologyScore = request.BiologyScore;
+            t.EnglishScore = request.EnglishScore;
+            t.HindiScore = request.HindiScore;
+            t.ScienceScore = request.ScienceScore;
+            t.SocialSciScore = request.SocialSciScore;
+            t.SanskritScore = request.SanskritScore;
+            t.CustomScoresJson = request.CustomScoresJson;
             if (!string.IsNullOrEmpty(imageUrl))
             {
                 t.ImageUrl = imageUrl;

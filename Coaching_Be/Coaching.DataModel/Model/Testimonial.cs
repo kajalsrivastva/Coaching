@@ -18,6 +18,15 @@ namespace Coaching.DataModel.Model
         public string? MathScore { get; set; }
         public string? TotalScore { get; set; }
 
+        public string? ChemistryScore { get; set; }
+        public string? BiologyScore { get; set; }
+        public string? EnglishScore { get; set; }
+        public string? HindiScore { get; set; }
+        public string? ScienceScore { get; set; }
+        public string? SocialSciScore { get; set; }
+        public string? SanskritScore { get; set; }
+        public string? CustomScoresJson { get; set; }
+
         [MaxLength(500)]
         public string? ImageUrl { get; set; }
 
