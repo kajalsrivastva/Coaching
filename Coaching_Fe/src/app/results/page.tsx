@@ -23,7 +23,7 @@ export default async function ResultsPage() {
         <div className="max-w-5xl mx-auto px-4">
           <h2 className="section-title text-center mb-10 text-3xl font-black text-gray-800">Top Performers</h2>
           <div className="overflow-x-auto rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100">
-            <table className="w-full border-collapse text-sm">
+            <table className="min-w-full border-collapse text-sm whitespace-nowrap">
               <thead>
                 <tr className="bg-primary text-white">
                   <th className="px-6 py-4 text-left font-bold uppercase tracking-wider text-[10px]">Student Name</th>

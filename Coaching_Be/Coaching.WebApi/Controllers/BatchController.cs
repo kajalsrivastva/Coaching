@@ -103,5 +103,25 @@ namespace Coaching.WebApi.Controllers
                 return StatusCode(500);
             }
         }
+        [HttpDelete("{id}"), Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                var updated = await _batchService.DeleteBatch(id, userId);
+                var res = new BaseResponse
+                {
+                    ResponseCode = updated ? ResponseCodes.Success : ResponseCodes.NotFound,
+                    ResponseMessage = updated ? "Batch deleted successfully." : SystemMessages.BatchNotFound
+                };
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Batch, SerilogKeywordAction.Delete, null, ex);
+                return StatusCode(500);
+            }
+        }
     }
 }

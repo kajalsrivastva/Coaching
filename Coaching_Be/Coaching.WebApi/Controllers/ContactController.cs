@@ -86,5 +86,25 @@ namespace Coaching.WebApi.Controllers
                 return StatusCode(500);
             }
         }
+        [HttpDelete("{id}"), Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                var updated = await _contactQueryService.DeleteContactQuery(id, userId);
+                return Ok(new BaseResponse
+                {
+                    ResponseCode = updated ? ResponseCodes.Success : ResponseCodes.NotFound,
+                    ResponseMessage = updated ? "Contact query deleted." : SystemMessages.ContactQueryNotFound
+                });
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Contact, SerilogKeywordAction.Delete, null, ex);
+                return StatusCode(500);
+            }
+        }
     }
 }
+

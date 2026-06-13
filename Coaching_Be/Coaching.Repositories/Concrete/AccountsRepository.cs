@@ -1,4 +1,4 @@
-﻿using Azure.Core;
+using Azure.Core;
 using Coaching.Core.Helper;
 using Coaching.DataModel.Data;
 using Coaching.DataModel.Model;
@@ -61,61 +61,65 @@ namespace Coaching.Repositories.Concrete
         //}
         public async Task<bool> AddUsers(RegisterRequestVM model)
         {
-            using var transaction = await _context.Database.BeginTransactionAsync();
-
-            try
+            var strategy = _context.Database.CreateExecutionStrategy();
+            return await strategy.ExecuteAsync(async () =>
             {
-                var email = model.Email.Trim().ToLower();
+                using var transaction = await _context.Database.BeginTransactionAsync();
 
-                if (model.Role == Roles.Admin.ToString())
-                    return false;
-
-                // 1. Create Identity User
-                var user = new ApplicationUser
+                try
                 {
-                    Email = email,
-                    UserName = email,
-                    PhoneNumber = model.PhoneNumber,
-                    IsActive = true
-                };
+                    var email = model.Email.Trim().ToLower();
 
-                var result = await _userManager.CreateAsync(user, model.Password);
+                    if (model.Role == Roles.Admin.ToString())
+                        return false;
 
-                if (!result.Succeeded)
-                    return false;
+                    // 1. Create Identity User
+                    var user = new ApplicationUser
+                    {
+                        Email = email,
+                        UserName = email,
+                        PhoneNumber = model.PhoneNumber,
+                        IsActive = true
+                    };
 
-                // 2. Assign Role
-                var roleResult = await _userManager.AddToRoleAsync(user, model.Role);
+                    var result = await _userManager.CreateAsync(user, model.Password);
 
-                if (!roleResult.Succeeded)
-                    return false;
+                    if (!result.Succeeded)
+                        return false;
 
-                // 3. Save AppUser
-                var appUser = new AppUsers
+                    // 2. Assign Role
+                    var roleResult = await _userManager.AddToRoleAsync(user, model.Role);
+
+                    if (!roleResult.Succeeded)
+                        return false;
+
+                    // 3. Save AppUser
+                    var appUser = new AppUsers
+                    {
+                        FirstName = model.FirstName,
+                        LastName = model.LastName,
+                        AspNetUserId = user.Id,
+                        CreatedUserId = user.Id,
+                        CreatedDate = DateTime.UtcNow,
+                        ModifiedDate = DateTime.UtcNow,
+                        IsActive = true
+                    };
+
+                    _context.AppUsers.Add(appUser);
+                    await _context.SaveChangesAsync();
+
+                    // ✅ Commit
+                    await transaction.CommitAsync();
+
+                    return true;
+                }
+                catch (Exception)
                 {
-                    FirstName = model.FirstName,
-                    LastName = model.LastName,
-                    AspNetUserId = user.Id,
-                    CreatedUserId = user.Id,
-                    CreatedDate = DateTime.UtcNow,
-                    ModifiedDate = DateTime.UtcNow,
-                    IsActive = true
-                };
-
-                _context.AppUsers.Add(appUser);
-                await _context.SaveChangesAsync();
-
-                // ✅ Commit
-                await transaction.CommitAsync();
-
-                return true;
-            }
-            catch (Exception)
-            {
-                // ❌ Rollback
-                await transaction.RollbackAsync();
-                throw;
-            }
+                    // ❌ Rollback
+                    await transaction.RollbackAsync();
+                    throw;
+                }
+            });
         }
         public async Task<bool> CheckEmailExists(string email)
         {

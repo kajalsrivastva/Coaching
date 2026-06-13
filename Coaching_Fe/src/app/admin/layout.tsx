@@ -5,17 +5,22 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   LayoutDashboard, BookOpen, Users, MessageSquare,
-  Phone, Settings, LogOut, Layers, Menu, X, Bell, ChevronDown
+  Phone, Settings, LogOut, Layers, Menu, X, Bell, ChevronDown, FileText, Calendar, UserCircle
 } from "lucide-react";
+import ProfileDropdown from "@/components/profile/ProfileDropdown";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/courses", label: "Courses", icon: BookOpen, exact: false },
   { href: "/admin/batches", label: "Batches", icon: Layers, exact: false },
+  { href: "/admin/study-materials", label: "Study Materials", icon: FileText, exact: false },
   { href: "/admin/enrollments", label: "Enrollments", icon: Users, exact: false },
+  { href: "/admin/attendance", label: "Attendance", icon: Calendar, exact: false },
+  { href: "/admin/tests", label: "Mock Tests", icon: FileText, exact: false },
   { href: "/admin/testimonials", label: "Toppers & Results", icon: MessageSquare, exact: false },
   { href: "/admin/contacts", label: "Contact Queries", icon: Phone, exact: false },
   { href: "/admin/settings", label: "Site Settings", icon: Settings, exact: false },
+  { href: "/admin/profile", label: "My Profile", icon: UserCircle, exact: false },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -118,23 +123,41 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             );
           })}
         </nav>
+
+        {/* Sidebar Footer with Logout */}
+        <div className="p-4 mt-auto border-t border-white/10">
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-3 w-full px-4 py-3 rounded-2xl text-sm font-bold text-red-300 hover:bg-red-500/10 hover:text-red-200 transition-all group"
+          >
+            <div className="p-1.5 rounded-lg bg-red-500/10 text-red-400 group-hover:bg-red-500/20 group-hover:text-red-300 transition-colors">
+              <LogOut size={18} strokeWidth={2.5} />
+            </div>
+            Logout
+          </button>
+        </div>
       </aside>
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Minimal header for mobile toggle and page title */}
-        <header className="bg-primary border-b border-white/10 px-6 py-3 flex items-center justify-between flex-shrink-0 lg:hidden">
+        {/* Header for mobile toggle, page title, and profile dropdown */}
+        <header className="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between flex-shrink-0 z-10 shadow-sm">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="text-white/80 hover:text-white"
+              className="lg:hidden text-gray-500 hover:text-primary transition-colors"
             >
               <Menu size={22} />
             </button>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-blue-300 uppercase tracking-widest leading-none mb-1">Premier Coaching Centre</span>
-              <h1 className="text-sm font-black text-white leading-none">{currentPage}</h1>
+              <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none mb-1">Admin Dashboard</span>
+              <h1 className="text-xl font-black text-gray-800 leading-none hidden lg:block">{currentPage}</h1>
+              <h1 className="text-sm font-black text-gray-800 leading-none lg:hidden">{currentPage}</h1>
             </div>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <ProfileDropdown isAdminPath />
           </div>
         </header>
 

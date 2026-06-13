@@ -27,6 +27,7 @@ export interface Batch {
   batchName: string;
   courseId: number;
   courseName: string;
+  courseClassName?: string;
   startDate: string;
   endDate?: string;
   totalSeats: number;

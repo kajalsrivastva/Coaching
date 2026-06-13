@@ -54,7 +54,7 @@ export default function AboutSection() {
                   </div>
                 )}
                 {/* Floating Badge */}
-                <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-xl flex items-center gap-2 border border-white/20">
+                <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-xl flex items-center gap-2 border border-white/20">
                   <Award className="text-gold" size={18} />
                   <span className="text-xs font-black text-gray-800 uppercase tracking-wider">Top Educator</span>
                 </div>

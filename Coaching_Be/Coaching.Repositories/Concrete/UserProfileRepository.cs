@@ -1,4 +1,4 @@
-﻿using Coaching.DataModel.Data;
+using Coaching.DataModel.Data;
 using Coaching.DataModel.Model.Common;
 using Coaching.Repositories.Abstract;
 using Coaching.ViewModel;
@@ -43,40 +43,43 @@ namespace Coaching.Repositories.Concrete
         }
         public async Task<bool> UpdateProfileAsync(string userId, UpdateProfileVM vm)
         {
-            using var transaction = await _context.Database.BeginTransactionAsync();
-
-            try
+            var strategy = _context.Database.CreateExecutionStrategy();
+            return await strategy.ExecuteAsync(async () =>
             {
-                var user = await _userManager.FindByIdAsync(userId);
-                if (user == null)
-                    return false;
+                using var transaction = await _context.Database.BeginTransactionAsync();
 
-                user.PhoneNumber = vm.PhoneNumber;
-                await _userManager.UpdateAsync(user);
+                try
+                {
+                    var user = await _userManager.FindByIdAsync(userId);
+                    if (user == null)
+                        return false;
 
-                // 2. AppUsers update (common + lawyer fields)
-                var appUser = await _context.AppUsers
-                    .FirstOrDefaultAsync(x => x.AspNetUserId == userId);
+                    user.PhoneNumber = vm.PhoneNumber;
+                    await _userManager.UpdateAsync(user);
 
-                if (appUser == null)
-                    return false;
+                    // 2. AppUsers update (common + lawyer fields)
+                    var appUser = await _context.AppUsers
+                        .FirstOrDefaultAsync(x => x.AspNetUserId == userId);
 
-                appUser.FirstName = vm.FirstName;
-                appUser.LastName = vm.LastName;
-                appUser.ModifiedDate = DateTime.UtcNow;
+                    if (appUser == null)
+                        return false;
 
-                await _context.SaveChangesAsync();
+                    appUser.FirstName = vm.FirstName;
+                    appUser.LastName = vm.LastName;
+                    appUser.ModifiedDate = DateTime.UtcNow;
 
-                await transaction.CommitAsync();
+                    await _context.SaveChangesAsync();
 
-                return true;
-            }
-            catch
-            {
-                await transaction.RollbackAsync();
-                throw;
-            }
+                    await transaction.CommitAsync();
 
+                    return true;
+                }
+                catch
+                {
+                    await transaction.RollbackAsync();
+                    throw;
+                }
+            });
         }
 
 

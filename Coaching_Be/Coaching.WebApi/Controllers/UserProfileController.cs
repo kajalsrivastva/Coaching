@@ -1,4 +1,4 @@
-﻿using Azure;
+using Azure;
 using Coaching.Core.Helper;
 using Coaching.Core.Serilog;
 using Coaching.DataModel.Model.Common;
@@ -7,7 +7,7 @@ using Coaching.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 namespace Coaching.WebApi.Controllers
 {
@@ -106,5 +106,52 @@ namespace Coaching.WebApi.Controllers
             
         }
 
+        [HttpPost("change-password")]
+        [Authorize]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordVM vm)
+        {
+            var aspNetUserId = _userManager.GetUserId(User);
+            try
+            {
+                var response = new BaseResponse();
+                if (!ModelState.IsValid)
+                    return BadRequest(ModelState);
+
+                if (string.IsNullOrEmpty(aspNetUserId))
+                {
+                    response.ResponseCode = ResponseCodes.Unauthorized;
+                    response.ResponseMessage = SystemMessages.UserNotFound;
+                    return Ok(response);
+                }
+
+                var user = await _userManager.FindByIdAsync(aspNetUserId);
+                if (user == null)
+                {
+                    response.ResponseCode = ResponseCodes.NotFound;
+                    response.ResponseMessage = SystemMessages.UserNotFound;
+                    return Ok(response);
+                }
+
+                var result = await _userManager.ChangePasswordAsync(user, vm.CurrentPassword, vm.NewPassword);
+
+                if (!result.Succeeded)
+                {
+                    response.ResponseCode = ResponseCodes.Error;
+                    response.ResponseMessage = string.Join(", ", result.Errors.Select(e => e.Description));
+                }
+                else
+                {
+                    response.ResponseCode = ResponseCodes.Success;
+                    response.ResponseMessage = "Password changed successfully.";
+                }
+
+                return Ok(response);
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.UserProfile, SerilogKeywordAction.UpdateProfile, aspNetUserId, ex);
+                return StatusCode((int)ResponseCodes.Error);
+            }
+        }
     }
 }

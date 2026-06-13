@@ -72,7 +72,7 @@ export default function CoursesSection({ courses }: { courses?: Course[] }) {
                     <h3 className="text-2xl font-black text-gray-900 mb-3 group-hover:text-primary transition-colors">{course.title}</h3>
                     <p className="text-gray-500 text-sm mb-8 leading-relaxed font-medium line-clamp-2">{course.shortDescription}</p>
 
-                    <div className="grid grid-cols-2 gap-4 mb-8 relative z-10">
+                    <div className="grid grid-cols-2 gap-4 mb-6 relative z-10">
                       <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100/50 group-hover:bg-white transition-colors">
                         <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center gap-1">
                           <Clock size={10} /> Duration
@@ -81,18 +81,72 @@ export default function CoursesSection({ courses }: { courses?: Course[] }) {
                       </div>
                       <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100/50 group-hover:bg-white transition-colors">
                         <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1 flex items-center gap-1">
-                          <Users size={10} /> Seats
+                          <Users size={10} /> Batch Seats
                         </p>
-                        <p className="text-sm font-black text-gray-800">{course.totalSeats}</p>
+                        <p className="text-sm font-black text-gray-800">
+                          {course.batches && course.batches.length > 0 
+                            ? course.batches[0].totalSeats 
+                            : course.totalSeats}
+                        </p>
                       </div>
                     </div>
+
+                    {/* Dynamic Batch & Seats Booking Info (Real Premium Look) */}
+                    {course.batches && course.batches.length > 0 ? (
+                      (() => {
+                        const activeBatch = course.batches[0];
+                        const filledSeats = activeBatch.filledSeats || 0;
+                        const totalSeats = activeBatch.totalSeats || course.totalSeats || 50;
+                        const availableSeats = Math.max(0, totalSeats - filledSeats);
+                        const filledPercentage = Math.min(100, Math.round((filledSeats / totalSeats) * 100));
+                        const isFull = availableSeats <= 0 || activeBatch.status?.toLowerCase() === "full";
+
+                        return (
+                          <div className="mb-6 relative z-10">
+                            <div className="flex justify-between items-center text-xs font-bold mb-2">
+                              <span className="text-primary font-black uppercase tracking-wider flex items-center gap-1">
+                                <span className="w-2 h-2 rounded-full bg-green-500 animate-ping inline-block" />
+                                {activeBatch.batchName}
+                              </span>
+                              <span className={`${isFull ? "text-red-500 font-black" : filledPercentage > 80 ? "text-orange-500 font-black" : "text-gray-500 font-bold"}`}>
+                                {isFull ? "Admissions Full" : `${availableSeats} Seats Left`}
+                              </span>
+                            </div>
+                            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-1 shadow-inner border border-gray-200/50">
+                              <div 
+                                className={`h-full rounded-full transition-all duration-1000 ${
+                                  isFull 
+                                    ? "bg-red-500" 
+                                    : filledPercentage > 80 
+                                      ? "bg-gradient-to-r from-orange-500 to-red-500" 
+                                      : "bg-gradient-to-r from-primary to-blue-500"
+                                }`} 
+                                style={{ width: `${filledPercentage}%` }} 
+                              />
+                            </div>
+                            <div className="flex justify-between text-[10px] text-gray-400 font-bold">
+                              <span>{filledPercentage}% filled</span>
+                              <span>{filledSeats}/{totalSeats} enrolled</span>
+                            </div>
+                          </div>
+                        );
+                      })()
+                    ) : (
+                      <div className="mb-6 relative z-10 py-3 bg-gray-50 rounded-2xl border border-dashed border-gray-200 text-center">
+                        <p className="text-xs text-gray-400 font-bold">Next batch opening soon!</p>
+                      </div>
+                    )}
 
                     <div className="mt-auto pt-6 border-t border-gray-50 relative z-10">
                       <div className="flex justify-between items-center mb-6">
                         <div>
-                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Upcoming Batch</p>
+                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                            {course.batches && course.batches[0] && course.batches[0].status 
+                              ? `${course.batches[0].status} Batch` 
+                              : "Upcoming Batch"}
+                          </p>
                           <p className="font-black text-primary text-lg">
-                            {course.batches?.[0]
+                            {course.batches && course.batches[0]
                               ? new Date(course.batches[0].startDate).toLocaleDateString("en-IN", { day: '2-digit', month: 'short' })
                               : "TBA"}
                           </p>
@@ -102,9 +156,21 @@ export default function CoursesSection({ courses }: { courses?: Course[] }) {
                           <p className="font-black text-gray-900 text-2xl">₹{course.fee.toLocaleString()}</p>
                         </div>
                       </div>
-                      <Link href="/enroll" className="btn-primary w-full py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
-                        Enroll Now <Star size={16} className="fill-white" />
-                      </Link>
+                      
+                      {(() => {
+                        const activeBatch = course.batches?.[0];
+                        const isFull = activeBatch && (activeBatch.totalSeats - activeBatch.filledSeats <= 0 || activeBatch.status?.toLowerCase() === "full");
+                        
+                        return isFull ? (
+                          <div className="w-full py-4 rounded-2xl font-bold bg-red-50 text-red-600 border border-red-200 text-center select-none uppercase tracking-wider text-xs">
+                            Admissions Closed
+                          </div>
+                        ) : (
+                          <Link href="/enroll" className="btn-primary w-full py-4 rounded-2xl font-bold shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+                            Enroll Now <Star size={16} className="fill-white" />
+                          </Link>
+                        );
+                      })()}
                     </div>
                   </div>
                 ))}

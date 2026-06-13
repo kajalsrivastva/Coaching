@@ -22,6 +22,7 @@ namespace Coaching.Repositories.Concrete
                     BatchName = b.BatchName,
                     CourseId = b.CourseId,
                     CourseName = b.Course.Title,
+                    CourseClassName = b.Course.ClassName,
                     StartDate = b.StartDate,
                     EndDate = b.EndDate,
                     TotalSeats = b.TotalSeats,
@@ -42,6 +43,7 @@ namespace Coaching.Repositories.Concrete
                     BatchName = b.BatchName,
                     CourseId = b.CourseId,
                     CourseName = b.Course.Title,
+                    CourseClassName = b.Course.ClassName,
                     StartDate = b.StartDate,
                     EndDate = b.EndDate,
                     TotalSeats = b.TotalSeats,
@@ -61,6 +63,7 @@ namespace Coaching.Repositories.Concrete
                     BatchName = b.BatchName,
                     CourseId = b.CourseId,
                     CourseName = b.Course.Title,
+                    CourseClassName = b.Course.ClassName,
                     StartDate = b.StartDate,
                     EndDate = b.EndDate,
                     TotalSeats = b.TotalSeats,
@@ -99,6 +102,18 @@ namespace Coaching.Repositories.Concrete
             batch.EndDate = request.EndDate;
             batch.TotalSeats = request.TotalSeats;
             batch.Status = request.Status;
+            batch.ModifiedUserId = userId;
+            batch.ModifiedDate = DateTime.UtcNow;
+
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+        public async Task<bool> DeleteBatch(int id, string userId)
+        {
+            var batch = await _context.Batches.FirstOrDefaultAsync(b => b.Id == id && b.IsActive);
+            if (batch == null) return false;
+
+            batch.IsActive = false;
             batch.ModifiedUserId = userId;
             batch.ModifiedDate = DateTime.UtcNow;
 

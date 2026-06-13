@@ -6,6 +6,7 @@ using Coaching.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Coaching.WebApi.Controllers
 {
@@ -35,15 +36,18 @@ namespace Coaching.WebApi.Controllers
                     res.ResponseMessage = SystemMessages.InvalidUser;
                     return Ok(res);
                 }
-                var (success, message) = await _enrollmentService.CreateEnrollment(request);
-                res.ResponseCode = success ? ResponseCodes.Success : ResponseCodes.Duplicate;
-                res.ResponseMessage = message;
-                return Ok(res);
+                var (success, message, data) = await _enrollmentService.CreateEnrollment(request);
+                return Ok(new
+                {
+                    ResponseCode = success ? ResponseCodes.Success : ResponseCodes.Duplicate,
+                    ResponseMessage = message,
+                    ResponseData = data
+                });
             }
             catch (Exception ex)
             {
                 Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Enrollment, SerilogKeywordAction.Submit, null, ex);
-                return StatusCode(500);
+                return StatusCode(500, new { message = ex.Message, stack = ex.StackTrace, inner = ex.InnerException?.Message });
             }
         }
 
@@ -55,6 +59,29 @@ namespace Coaching.WebApi.Controllers
                 var res = new EnrollmentListResponse
                 {
                     ResponseData = await _enrollmentService.GetAllEnrollments(),
+                    ResponseCode = ResponseCodes.Success,
+                    ResponseMessage = SystemMessages.RecordsReturnedSuccessfully
+                };
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Enrollment, SerilogKeywordAction.GetAll, null, ex);
+                return StatusCode(500);
+            }
+        }
+
+        [HttpGet("my-enrollments"), Authorize]
+        public async Task<IActionResult> GetMyEnrollments()
+        {
+            try
+            {
+                var user = await _userManager.GetUserAsync(User);
+                if (user == null) return Unauthorized();
+
+                var res = new EnrollmentListResponse
+                {
+                    ResponseData = await _enrollmentService.GetMyEnrollments(user.Email),
                     ResponseCode = ResponseCodes.Success,
                     ResponseMessage = SystemMessages.RecordsReturnedSuccessfully
                 };
@@ -104,6 +131,65 @@ namespace Coaching.WebApi.Controllers
             catch (Exception ex)
             {
                 Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Enrollment, SerilogKeywordAction.UpdateStatus, null, ex);
+                return StatusCode(500);
+            }
+        }
+        [HttpPut("{id}"), Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UpdateEnrollment(int id, [FromBody] EditEnrollmentVM request)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return Ok(new BaseResponse { ResponseCode = ResponseCodes.InvalidModel, ResponseMessage = "Invalid details provided." });
+
+                var userId = _userManager.GetUserId(User);
+                var updated = await _enrollmentService.UpdateEnrollment(id, request, userId);
+                var res = new BaseResponse
+                {
+                    ResponseCode = updated ? ResponseCodes.Success : ResponseCodes.NotFound,
+                    ResponseMessage = updated ? "Enrollment updated successfully." : SystemMessages.EnrollmentNotFound
+                };
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Enrollment, SerilogKeywordAction.Update, null, ex);
+                return StatusCode(500);
+            }
+        }
+        public class MarkAsPaidRequest
+        {
+            public string TransactionId { get; set; }
+        }
+
+        [HttpPut("mark-as-paid/{id}")]
+        public async Task<IActionResult> MarkAsPaid(int id, [FromBody] MarkAsPaidRequest request)
+        {
+            var adminUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var success = await _enrollmentService.UpdatePaymentStatus(id, "Completed", request.TransactionId);
+            if (success)
+            {
+                return Ok(new BaseResponse { ResponseCode = ResponseCodes.Success, ResponseMessage = "Marked as paid successfully." });
+            }
+            return Ok(new BaseResponse { ResponseCode = ResponseCodes.Error, ResponseMessage = "Failed to mark as paid." });
+        }
+        [HttpDelete("{id}"), Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                var updated = await _enrollmentService.DeleteEnrollment(id, userId);
+                var res = new BaseResponse
+                {
+                    ResponseCode = updated ? ResponseCodes.Success : ResponseCodes.NotFound,
+                    ResponseMessage = updated ? "Enrollment deleted successfully." : SystemMessages.EnrollmentNotFound
+                };
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Enrollment, SerilogKeywordAction.Delete, null, ex);
                 return StatusCode(500);
             }
         }

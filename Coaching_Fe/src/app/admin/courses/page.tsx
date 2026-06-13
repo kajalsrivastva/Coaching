@@ -104,13 +104,13 @@ export default function AdminCoursesPage() {
         </button>
       </div>
 
-      {showForm && (
+      {showForm ? (
         <div className="bg-white rounded-2xl shadow p-6 mb-6">
           <h2 className="text-lg font-bold mb-4">{editId ? "Edit Course" : "New Course"}</h2>
           <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4">
             {[
               { label: "Course Title *", key: "title", type: "text", placeholder: "e.g. Class 10th Math" },
-              { label: "Class (9/10/11/12)", key: "className", type: "text", placeholder: "e.g. Class 10" },
+              { label: "Class *", key: "className", type: "select" },
               { label: "Subject", key: "subject", type: "text", placeholder: "e.g. Mathematics" },
               { label: "Fee (₹)", key: "fee", type: "number", placeholder: "0" },
               { label: "Duration", key: "duration", type: "text", placeholder: "e.g. 1 Year" },
@@ -122,13 +122,32 @@ export default function AdminCoursesPage() {
             ].map((f) => (
               <div key={f.key}>
                 <label className="block text-sm font-semibold text-gray-700 mb-1">{f.label}</label>
-                <input
-                  type={f.type} required={f.label.includes("*")}
-                  value={(form as any)[f.key]}
-                  placeholder={f.placeholder}
-                  onChange={(e) => setForm({ ...form, [f.key]: f.type === "number" ? +e.target.value : e.target.value })}
-                  className="w-full border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all shadow-sm"
-                />
+                {f.key === "className" ? (
+                  <div className="relative">
+                    <select
+                      required
+                      value={(form as any)[f.key]}
+                      onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                      className="w-full border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm bg-white transition-all shadow-sm appearance-none"
+                    >
+                      <option value="">-- Select Class --</option>
+                      {["Class 9", "Class 10", "Class 11", "Class 12", "Other"].map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                      <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                    </div>
+                  </div>
+                ) : (
+                  <input
+                    type={f.type} required={f.label.includes("*")}
+                    value={(form as any)[f.key]}
+                    placeholder={f.placeholder}
+                    onChange={(e) => setForm({ ...form, [f.key]: f.type === "number" ? +e.target.value : e.target.value })}
+                    className="w-full border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all shadow-sm"
+                  />
+                )}
               </div>
             ))}
             <div className="md:col-span-2">
@@ -153,9 +172,8 @@ export default function AdminCoursesPage() {
             </div>
           </form>
         </div>
-      )}
-
-      <div className="bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+      ) : (
+        <div className="bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-primary text-white">
@@ -218,6 +236,7 @@ export default function AdminCoursesPage() {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

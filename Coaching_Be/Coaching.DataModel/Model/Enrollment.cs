@@ -37,6 +37,17 @@ namespace Coaching.DataModel.Model
         [MaxLength(500)]
         public string AdminRemarks { get; set; }
 
+        [MaxLength(20)]
+        public string PaymentMode { get; set; } = "Offline"; // Online, Offline
+
+        [MaxLength(50)]
+        public string PaymentStatus { get; set; } = "Pending"; // Pending, Completed, Failed
+
+        [MaxLength(200)]
+        public string TransactionId { get; set; }
+
+        public decimal? FeeAmount { get; set; }
+
         // Optional link to registered AppUser
         public int? AppUserId { get; set; }
         

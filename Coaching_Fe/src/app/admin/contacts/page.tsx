@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import api, { endpoints } from "@/lib/api";
 import { ContactQuery } from "@/types";
 import toast from "react-hot-toast";
+import { Trash2 } from "lucide-react";
 
 const statusColors: Record<string, string> = {
   New: "bg-blue-100 text-blue-700",
@@ -30,6 +31,15 @@ export default function AdminContactsPage() {
       toast.success("Status updated.");
       fetchQueries();
     } catch { toast.error("Update failed."); }
+  };
+
+  const handleDelete = async (id: number) => {
+    if (!confirm("Are you sure you want to delete this contact query?")) return;
+    try {
+      await api.delete(endpoints.contact.delete(id));
+      toast.success("Query deleted successfully!");
+      fetchQueries();
+    } catch { toast.error("Failed to delete query."); }
   };
 
   if (loading) return <div className="text-center py-20 text-gray-400">Loading...</div>;
@@ -83,6 +93,13 @@ export default function AdminContactsPage() {
                           Resolve
                         </button>
                       )}
+                      <button 
+                        onClick={() => handleDelete(q.id)} 
+                        className="p-1.5 text-gray-400 hover:text-red-500 transition-colors bg-gray-50 hover:bg-red-50 rounded-lg"
+                        title="Delete Query"
+                      >
+                        <Trash2 size={16} />
+                      </button>
                     </div>
                   </td>
                 </tr>

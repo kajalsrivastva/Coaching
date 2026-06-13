@@ -56,7 +56,8 @@ builder.Services.AddSwaggerGen(c =>
 // Get database connection string from configuration
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 // Register ApplicationDbContext with SQL Server
-builder.Services.AddDbContext<ApplicationDbContext>(opt => opt.UseSqlServer(connectionString));
+builder.Services.AddDbContext<ApplicationDbContext>(opt => 
+    opt.UseSqlServer(connectionString, sqlOptions => sqlOptions.EnableRetryOnFailure()));
 #endregion
 // Configure ASP.NET Identity (User & Role)
 #region Identity
@@ -92,6 +93,10 @@ builder.Host.UseSerilog();
 #region appsetting map to the C# class
 builder.Services.Configure<JWTSettings>(
    builder.Configuration.GetSection("Jwt"));
+builder.Services.Configure<SmtpSettings>(
+   builder.Configuration.GetSection("SmtpSettings"));
+builder.Services.Configure<RazorpaySettings>(
+   builder.Configuration.GetSection("Razorpay"));
 #endregion
 #region Jwt configuration
 builder.Services.AddAuthentication(options =>
@@ -134,6 +139,14 @@ builder.Services.AddTransient<IContactQueryService, ContactQueryService>();
 builder.Services.AddTransient<IContactQueryRepository, ContactQueryRepository>();
 builder.Services.AddTransient<ISiteSettingsService, SiteSettingsService>();
 builder.Services.AddTransient<ISiteSettingsRepository, SiteSettingsRepository>();
+builder.Services.AddTransient<IEmailService, EmailService>();
+builder.Services.AddTransient<IStudyMaterialService, StudyMaterialService>();
+builder.Services.AddTransient<IStudyMaterialRepository, StudyMaterialRepository>();
+builder.Services.AddTransient<IAttendanceService, AttendanceService>();
+builder.Services.AddTransient<IAttendanceRepository, AttendanceRepository>();
+builder.Services.AddTransient<IMockTestService, MockTestService>();
+builder.Services.AddTransient<IMockTestRepository, MockTestRepository>();
+builder.Services.AddTransient<IPaymentService, PaymentService>();
 #endregion
 
 #region CORS
@@ -163,7 +176,13 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        ctx.Context.Response.Headers.Append("Access-Control-Allow-Origin", "*");
+    }
+});
 app.UseCors("AllowFrontend");
 
 app.UseAuthentication();

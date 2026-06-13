@@ -1,4 +1,4 @@
-﻿using Coaching.ViewModel;
+using Coaching.ViewModel;
 using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
@@ -14,5 +14,6 @@ namespace Coaching.Services.Abstract
         Task<UserInfo> GetUserInfoByUserName(string username);
         Task<bool> CheckEmailExists(string email);
         Task<bool> AddUsers(RegisterRequestVM Users);
+        Task<BaseResponse> ForgotPasswordAsync(string email);
     }
 }

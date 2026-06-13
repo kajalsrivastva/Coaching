@@ -14,4 +14,8 @@
     <ProjectReference Include="..\Coaching.ViewModel\Coaching.ViewModel.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Razorpay" Version="3.3.2" />
+  </ItemGroup>
+
 </Project>

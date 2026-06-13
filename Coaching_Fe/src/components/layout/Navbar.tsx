@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { Menu, X, Phone, LogIn, LogOut, LayoutDashboard, UserCircle, User, Lock, ChevronDown } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
@@ -20,6 +20,7 @@ export default function Navbar() {
   const { user, isAdmin, logout } = useAuth();
   const { settings } = useSiteSettings();
   const router = useRouter();
+  const pathname = usePathname();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const notificationText = settings.site_notification || "";
@@ -44,6 +45,10 @@ export default function Navbar() {
     setOpen(false);
     setDropdownOpen(false);
   };
+
+  if (pathname.startsWith("/student-panel") || pathname.startsWith("/admin")) {
+    return null;
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-primary shadow-lg">
@@ -72,7 +77,7 @@ export default function Navbar() {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4 lg:gap-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-4 group">
           <div className="bg-white rounded-2xl w-14 h-14 flex items-center justify-center shadow-2xl group-hover:rotate-6 transition-all duration-500 flex-shrink-0 border-2 border-white/30 relative overflow-hidden">
@@ -92,7 +97,7 @@ export default function Navbar() {
 
         {/* Desktop Nav - Hidden for Admin */}
         {!isAdmin && (
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -106,11 +111,11 @@ export default function Navbar() {
         )}
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2 lg:gap-3 flex-shrink-0">
           {!isAdmin && (
             <a
               href={`tel:${contactPhone}`}
-              className="flex items-center gap-2 bg-accent text-white px-4 py-2 rounded-lg font-semibold hover:bg-accent-light transition-colors"
+              className="hidden xl:flex items-center gap-2 bg-accent text-white px-3 lg:px-4 py-2 rounded-lg font-semibold hover:bg-accent-light transition-colors whitespace-nowrap"
             >
               <Phone size={16} />
               {contactPhone}
@@ -179,11 +184,11 @@ export default function Navbar() {
               ) : (
                 <>
                   <Link
-                    href="/dashboard"
+                    href="/student-panel"
                     className="flex items-center gap-2 bg-white/20 text-white px-4 py-2 rounded-lg font-semibold hover:bg-white/30 transition-colors text-sm"
                   >
                     <LayoutDashboard size={15} />
-                    Dashboard
+                    Student Panel
                   </Link>
                   <button
                     onClick={handleLogout}
@@ -202,7 +207,13 @@ export default function Navbar() {
                 className="flex items-center gap-2 bg-white/20 text-white px-4 py-2 rounded-lg font-semibold hover:bg-white/30 transition-colors text-sm"
               >
                 <LogIn size={15} />
-                Login
+                Student Login
+              </Link>
+              <Link
+                href="/register"
+                className="flex items-center gap-2 bg-white/10 text-white border border-white/20 px-4 py-2 rounded-lg font-semibold hover:bg-white/20 transition-colors text-sm"
+              >
+                Register
               </Link>
               <Link href="/enroll" className="bg-gold text-primary px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 transition-colors text-sm">
                 Enroll Now
@@ -259,8 +270,8 @@ export default function Navbar() {
                     </button>
                   </div>
                 ) : (
-                  <Link href="/dashboard" onClick={() => setOpen(false)} className="flex items-center gap-2 text-gold font-semibold">
-                    <LayoutDashboard size={16} /> Dashboard
+                  <Link href="/student-panel" onClick={() => setOpen(false)} className="flex items-center gap-2 text-gold font-semibold">
+                    <LayoutDashboard size={16} /> Student Panel
                   </Link>
                 )}
                 {!isAdmin && (
@@ -270,9 +281,14 @@ export default function Navbar() {
                 )}
               </>
             ) : (
-              <Link href="/login" onClick={() => setOpen(false)} className="flex items-center gap-2 text-gold font-semibold">
-                <LogIn size={16} /> Login
-              </Link>
+              <>
+                <Link href="/login" onClick={() => setOpen(false)} className="flex items-center gap-2 text-gold font-semibold">
+                  <LogIn size={16} /> Student Login
+                </Link>
+                <Link href="/register" onClick={() => setOpen(false)} className="flex items-center gap-2 text-white font-semibold">
+                  Register
+                </Link>
+              </>
             )}
           </div>
         </div>

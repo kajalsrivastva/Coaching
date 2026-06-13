@@ -32,6 +32,7 @@ export default function AdminTestimonialsPage() {
   const [editId, setEditId] = useState<number | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [preview, setPreview] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"toppers" | "feedback">("toppers");
 
   const [class10Marks, setClass10Marks] = useState({ math: "", science: "", socialSci: "", english: "", hindi: "", sanskrit: "" });
   const [class12Marks, setClass12Marks] = useState({ physics: "", chemistry: "", math: "", biology: "", english: "" });
@@ -230,7 +231,12 @@ export default function AdminTestimonialsPage() {
       if (form.socialSciScore) formData.append("socialSciScore", form.socialSciScore);
       if (form.sanskritScore) formData.append("sanskritScore", form.sanskritScore);
       if (form.customScoresJson) formData.append("customScoresJson", form.customScoresJson);
-      if (form.content) formData.append("content", form.content);
+      
+      if (activeTab === "toppers") {
+        formData.append("content", "TOPPER_RECORD");
+      } else {
+        if (form.content) formData.append("content", form.content);
+      }
       
       formData.append("rating", (form.rating || 5).toString());
       formData.append("displayOrder", (form.displayOrder || 0).toString());
@@ -270,11 +276,28 @@ export default function AdminTestimonialsPage() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-black text-gray-800 tracking-tight">Toppers & Testimonials ({testimonials.length})</h1>
-        <button onClick={() => { 
-          setShowForm(true); 
-          setEditId(null); 
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+        <h1 className="text-2xl font-black text-gray-800 tracking-tight">
+          Manage {activeTab === "toppers" ? "Toppers" : "Feedback"}
+        </h1>
+        <div className="flex gap-2">
+          <div className="flex bg-gray-100 p-1 rounded-xl">
+            <button 
+              onClick={() => { setActiveTab("toppers"); setShowForm(false); }}
+              className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === "toppers" ? "bg-white shadow-sm text-primary" : "text-gray-500 hover:text-gray-700"}`}
+            >
+              Toppers
+            </button>
+            <button 
+              onClick={() => { setActiveTab("feedback"); setShowForm(false); }}
+              className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === "feedback" ? "bg-white shadow-sm text-primary" : "text-gray-500 hover:text-gray-700"}`}
+            >
+              Feedback
+            </button>
+          </div>
+          <button onClick={() => { 
+            setShowForm(true); 
+            setEditId(null); 
           setForm(emptyForm); 
           setPreview(null); 
           setClass10Marks({ math: "", science: "", socialSci: "", english: "", hindi: "", sanskrit: "" });
@@ -286,8 +309,9 @@ export default function AdminTestimonialsPage() {
           <Plus size={18} /> Add New Student Record
         </button>
       </div>
+      </div>
 
-      {showForm && (
+      {showForm ? (
         <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 mb-8 animate-in fade-in slide-in-from-top-4 duration-300">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-2 h-8 bg-primary rounded-full" />
@@ -352,6 +376,8 @@ export default function AdminTestimonialsPage() {
               </div>
             </div>
 
+            {activeTab === "toppers" && (
+              <>
             {/* School Class Subject Scores (8th, 9th, 10th) */}
             {["Class 8th", "Class 9th", "Class 10th"].includes(form.classYear.split(',')[0]) && (
               <div className="bg-gray-50/50 rounded-2xl p-6 border border-gray-100 space-y-4">
@@ -461,6 +487,8 @@ export default function AdminTestimonialsPage() {
                 />
               </div>
             </div>
+            </>
+            )}
 
             <div className="grid md:grid-cols-2 gap-6">
               <div>
@@ -495,15 +523,31 @@ export default function AdminTestimonialsPage() {
               </div>
             </div>
 
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Message / Content *</label>
-              <textarea required rows={3} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm resize-none" placeholder="Student's feedback or achievement details..." />
-            </div>
+            {activeTab === "feedback" && (
+              <>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Message / Feedback *</label>
+                  <textarea required rows={3} value={form.content === "TOPPER_RECORD" ? "" : form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm resize-none" placeholder="Student's feedback..." />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Rating (Stars)</label>
+                  <select value={form.rating} onChange={(e) => setForm({ ...form, rating: +e.target.value })} className="w-full border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all shadow-sm bg-white">
+                    <option value={5}>5 Stars</option>
+                    <option value={4}>4 Stars</option>
+                    <option value={3}>3 Stars</option>
+                    <option value={2}>2 Stars</option>
+                    <option value={1}>1 Star</option>
+                  </select>
+                </div>
+              </>
+            )}
 
+            {activeTab === "toppers" && (
             <div className="flex items-center gap-3 bg-gray-50 px-4 py-3 rounded-xl border border-gray-100 w-fit">
               <input type="checkbox" id="featured" checked={form.isFeatured} onChange={(e) => setForm({ ...form, isFeatured: e.target.checked })} className="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary" />
-              <label htmlFor="featured" className="text-sm font-semibold text-gray-700 cursor-pointer select-none">Show as Topper on Homepage</label>
+              <label htmlFor="featured" className="text-sm font-semibold text-gray-700 cursor-pointer select-none">Show as Topper on Homepage Podium (Top 3)</label>
             </div>
+            )}
 
             <div className="flex gap-4 pt-4 border-t border-gray-50">
               <button type="submit" className="btn-primary px-10 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">Save Record</button>
@@ -515,20 +559,24 @@ export default function AdminTestimonialsPage() {
             </div>
           </form>
         </div>
-      )}
-
-      <div className="bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
+      ) : (
+        <div className="bg-white rounded-[2rem] shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-primary text-white">
               <tr>
-                {["Student", "Class & Year", "Subject Scores", "Total", "Featured", "Actions"].map(h => (
-                  <th key={h} className="px-6 py-5 text-left font-bold uppercase tracking-wider text-[10px]">{h}</th>
-                ))}
+                {activeTab === "toppers" 
+                  ? ["Student", "Class & Year", "Subject Scores", "Total", "Podium", "Actions"].map(h => (
+                      <th key={h} className="px-6 py-5 text-left font-bold uppercase tracking-wider text-[10px]">{h}</th>
+                    ))
+                  : ["Student", "Class & Year", "Feedback", "Rating", "Actions"].map(h => (
+                      <th key={h} className="px-6 py-5 text-left font-bold uppercase tracking-wider text-[10px]">{h}</th>
+                    ))
+                }
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
-              {testimonials.map((t) => (
+              {testimonials.filter(t => activeTab === "toppers" ? t.content === "TOPPER_RECORD" : t.content !== "TOPPER_RECORD").map((t) => (
                 <tr key={t.id} className="hover:bg-gray-50/80 transition-colors group">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
@@ -543,61 +591,74 @@ export default function AdminTestimonialsPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 text-gray-600 font-medium">{t.classYear}</td>
-                  <td className="px-6 py-4 text-gray-500 max-w-[320px] truncate">
-                    {(() => {
-                      const selectedClass = t.classYear?.split(',')[0] || "";
-                      const isSchoolClass = ["Class 8th", "Class 9th", "Class 10th"].includes(selectedClass);
-                      const isCollegeClass = ["Class 11th", "Class 12th", "JEE/NEET"].includes(selectedClass);
-                      
-                      const cleanMark = (val?: string) => {
-                        if (!val) return "";
-                        return val.split('/')[0];
-                      };
+                  {activeTab === "toppers" ? (
+                    <>
+                      <td className="px-6 py-4 text-gray-500 max-w-[320px] truncate">
+                        {(() => {
+                          const selectedClass = t.classYear?.split(',')[0] || "";
+                          const isSchoolClass = ["Class 8th", "Class 9th", "Class 10th"].includes(selectedClass);
+                          const isCollegeClass = ["Class 11th", "Class 12th", "JEE/NEET"].includes(selectedClass);
+                          
+                          const cleanMark = (val?: string) => {
+                            if (!val) return "";
+                            return val.split('/')[0];
+                          };
 
-                      if (isSchoolClass) {
-                        const parts = [];
-                        if (t.mathScore) parts.push(`Math: ${cleanMark(t.mathScore)}`);
-                        if (t.scienceScore) parts.push(`Sci: ${cleanMark(t.scienceScore)}`);
-                        if (t.socialSciScore) parts.push(`S.Sci: ${cleanMark(t.socialSciScore)}`);
-                        if (t.englishScore) parts.push(`Eng: ${cleanMark(t.englishScore)}`);
-                        if (t.hindiScore) parts.push(`Hin: ${cleanMark(t.hindiScore)}`);
-                        if (t.sanskritScore) parts.push(`Sans: ${cleanMark(t.sanskritScore)}`);
-                        return parts.join(", ") || "-";
-                      } else if (isCollegeClass) {
-                        const parts = [];
-                        if (t.physicsScore) parts.push(`Phy: ${cleanMark(t.physicsScore)}`);
-                        if (t.chemistryScore) parts.push(`Chem: ${cleanMark(t.chemistryScore)}`);
-                        if (t.mathScore) parts.push(`Math: ${cleanMark(t.mathScore)}`);
-                        if (t.biologyScore) parts.push(`Bio: ${cleanMark(t.biologyScore)}`);
-                        if (t.englishScore) parts.push(`Eng: ${cleanMark(t.englishScore)}`);
-                        return parts.join(", ") || "-";
-                      } else {
-                        if (t.customScoresJson) {
-                          try {
-                            const parsed = JSON.parse(t.customScoresJson);
-                            return Object.entries(parsed)
-                              .filter(([_, v]) => v)
-                              .map(([k, v]) => `${k}: ${v}`)
-                              .join(", ") || "-";
-                          } catch {
-                            return "-";
+                          if (isSchoolClass) {
+                            const parts = [];
+                            if (t.mathScore) parts.push(`Math: ${cleanMark(t.mathScore)}`);
+                            if (t.scienceScore) parts.push(`Sci: ${cleanMark(t.scienceScore)}`);
+                            if (t.socialSciScore) parts.push(`S.Sci: ${cleanMark(t.socialSciScore)}`);
+                            if (t.englishScore) parts.push(`Eng: ${cleanMark(t.englishScore)}`);
+                            if (t.hindiScore) parts.push(`Hin: ${cleanMark(t.hindiScore)}`);
+                            if (t.sanskritScore) parts.push(`Sans: ${cleanMark(t.sanskritScore)}`);
+                            return parts.join(", ") || "-";
+                          } else if (isCollegeClass) {
+                            const parts = [];
+                            if (t.physicsScore) parts.push(`Phy: ${cleanMark(t.physicsScore)}`);
+                            if (t.chemistryScore) parts.push(`Chem: ${cleanMark(t.chemistryScore)}`);
+                            if (t.mathScore) parts.push(`Math: ${cleanMark(t.mathScore)}`);
+                            if (t.biologyScore) parts.push(`Bio: ${cleanMark(t.biologyScore)}`);
+                            if (t.englishScore) parts.push(`Eng: ${cleanMark(t.englishScore)}`);
+                            return parts.join(", ") || "-";
+                          } else {
+                            if (t.customScoresJson) {
+                              try {
+                                const parsed = JSON.parse(t.customScoresJson);
+                                return Object.entries(parsed)
+                                  .filter(([_, v]) => v)
+                                  .map(([k, v]) => `${k}: ${v}`)
+                                  .join(", ") || "-";
+                              } catch {
+                                return "-";
+                              }
+                            }
+                            const parts = [];
+                            if (t.physicsScore) parts.push(`Sub1: ${cleanMark(t.physicsScore)}`);
+                            if (t.mathScore) parts.push(`Sub2: ${cleanMark(t.mathScore)}`);
+                            return parts.join(", ") || "-";
                           }
-                        }
-                        const parts = [];
-                        if (t.physicsScore) parts.push(`Sub1: ${cleanMark(t.physicsScore)}`);
-                        if (t.mathScore) parts.push(`Sub2: ${cleanMark(t.mathScore)}`);
-                        return parts.join(", ") || "-";
-                      }
-                    })()}
-                  </td>
-                  <td className="px-6 py-4 font-black text-primary">{t.totalScore || "-"}</td>
-                  <td className="px-6 py-4">
-                    {t.isFeatured ? (
-                      <span className="bg-green-50 text-green-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest border border-green-100">Topper</span>
-                    ) : (
-                      <span className="text-gray-300 text-[10px]">-</span>
-                    )}
-                  </td>
+                        })()}
+                      </td>
+                      <td className="px-6 py-4 font-black text-primary">{t.totalScore || "-"}</td>
+                      <td className="px-6 py-4">
+                        {t.isFeatured ? (
+                          <span className="bg-green-50 text-green-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest border border-green-100">Yes</span>
+                        ) : (
+                          <span className="text-gray-300 text-[10px]">-</span>
+                        )}
+                      </td>
+                    </>
+                  ) : (
+                    <>
+                      <td className="px-6 py-4 text-gray-500 max-w-[320px] truncate" title={t.content}>
+                        {t.content}
+                      </td>
+                      <td className="px-6 py-4 text-gold font-bold">
+                        {t.rating} ★
+                      </td>
+                    </>
+                  )}
                   <td className="px-6 py-4">
                     <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 scale-90 group-hover:scale-100">
                       <button 
@@ -709,6 +770,7 @@ export default function AdminTestimonialsPage() {
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

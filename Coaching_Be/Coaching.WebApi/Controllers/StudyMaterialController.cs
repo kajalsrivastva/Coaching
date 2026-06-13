@@ -76,6 +76,26 @@ namespace Coaching.WebApi.Controllers
             }
         }
 
+        [HttpPut("{id}"), Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Update(int id, [FromBody] StudyMaterialRequestVM request)
+        {
+            try
+            {
+                var userId = _userManager.GetUserId(User);
+                var updated = await _service.Update(id, request, userId);
+                if (updated == null)
+                {
+                    return Ok(new BaseResponse { ResponseCode = ResponseCodes.NotFound, ResponseMessage = "Not found." });
+                }
+                return Ok(new BaseResponse { ResponseCode = ResponseCodes.Success, ResponseMessage = "Study material updated." });
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, "StudyMaterial", SerilogKeywordAction.Update, null, ex);
+                return StatusCode(500);
+            }
+        }
+
         [HttpDelete("{id}"), Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {

@@ -4,6 +4,7 @@ import { Phone, MapPin, Mail, Facebook, Youtube, Instagram } from "lucide-react"
 import { useAuth } from "@/context/AuthContext";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import api, { endpoints } from "@/lib/api";
 import { Course } from "@/types";
 
@@ -11,6 +12,7 @@ export default function Footer() {
   const { isAdmin } = useAuth();
   const { settings } = useSiteSettings();
   const [courses, setCourses] = useState<Course[]>([]);
+  const pathname = usePathname();
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -24,7 +26,7 @@ export default function Footer() {
     }
   }, [isAdmin]);
 
-  if (isAdmin) return null;
+  if (isAdmin || pathname.startsWith("/student-panel") || pathname.startsWith("/admin")) return null;
 
   const contactPhone = settings.contact_phone || "9934457741";
   const contactEmail = settings.contact_email || "info@pcccoaching.com";

@@ -18,7 +18,7 @@ export default function LoginPage() {
   // Already logged in → redirect
   useEffect(() => {
     if (hydrated && user) {
-      router.push(isAdmin ? "/admin" : "/");
+      router.push(isAdmin ? "/admin" : "/student-panel");
     }
   }, [hydrated, user, isAdmin, router]);
 
@@ -40,7 +40,7 @@ export default function LoginPage() {
         if (data.responseData.userRoles?.includes("Admin")) {
           router.push("/admin");
         } else {
-          router.push("/");
+          router.push("/student-panel");
         }
       } else {
         toast.error(data.responseMessage || "Invalid credentials.");
@@ -103,6 +103,11 @@ export default function LoginPage() {
                   >
                     {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
+                </div>
+                <div className="flex justify-end mt-2">
+                  <Link href="/forgot-password" className="text-sm font-bold text-primary hover:text-primary-dark transition-colors">
+                    Forgot Password?
+                  </Link>
                 </div>
               </div>
 

@@ -17,6 +17,8 @@ export default function AdminSettingsPage() {
   const [saving, setSaving] = useState(false);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
 
+
+
   useEffect(() => {
     const fetch = async () => {
       try {
@@ -73,6 +75,7 @@ export default function AdminSettingsPage() {
     }
   };
 
+
   // Resolve absolute path from backend for live preview
   const getAbsoluteUrl = (path?: string) => {
     if (!path) return "";
@@ -128,6 +131,10 @@ export default function AdminSettingsPage() {
       </div>
 
       <div className="space-y-8">
+        
+
+
+        {/* Dynamic Settings Groups */}
         {groups.map((group) => (
           <div 
             key={group} 

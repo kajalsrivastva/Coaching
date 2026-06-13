@@ -56,5 +56,17 @@ namespace Coaching.Repositories.Concrete
 
             return await _context.SaveChangesAsync() > 0;
         }
+
+        public async Task<bool> DeleteContactQuery(int id, string adminUserId)
+        {
+            var query = await _context.ContactQueries.FirstOrDefaultAsync(c => c.Id == id && c.IsActive);
+            if (query == null) return false;
+
+            query.IsActive = false;
+            query.ModifiedUserId = adminUserId;
+            query.ModifiedDate = DateTime.UtcNow;
+
+            return await _context.SaveChangesAsync() > 0;
+        }
     }
 }

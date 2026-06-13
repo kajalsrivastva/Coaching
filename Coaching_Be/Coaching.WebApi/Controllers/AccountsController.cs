@@ -1,4 +1,4 @@
-﻿using Coaching.Core.Helper;
+using Coaching.Core.Helper;
 using Coaching.Core.Serilog;
 using Coaching.DataModel.Model.Common;
 using Coaching.Services.Abstract;
@@ -23,11 +23,13 @@ namespace Coaching.WebApi.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IAccountsServices _accountsServices;
         private readonly JWTSettings _jwtSettings;
-        public AccountsController(UserManager<ApplicationUser> userManager, IAccountsServices accountsServices, IOptions<JWTSettings> jwtSettings)
+        private readonly IEmailService _emailService;
+        public AccountsController(UserManager<ApplicationUser> userManager, IAccountsServices accountsServices, IOptions<JWTSettings> jwtSettings, IEmailService emailService)
         {
             _userManager = userManager;
             _accountsServices = accountsServices;
             _jwtSettings = jwtSettings?.Value;
+            _emailService = emailService;
         }
 
         [HttpPost("~/api/register-users")]
@@ -176,6 +178,63 @@ namespace Coaching.WebApi.Controllers
             );
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+
+        [HttpPost("~/api/forgot-password")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordVM request)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return BadRequest(ModelState);
+
+                var res = await _accountsServices.ForgotPasswordAsync(request.Email);
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Accounts, SerilogKeywordAction.ForgotPassword, null, ex);
+                return StatusCode((int)ResponseCodes.Error);
+            }
+        }
+
+        [HttpPost("~/api/reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordVM request)
+        {
+            try
+            {
+                var res = new BaseResponse();
+                if (!ModelState.IsValid)
+                    return BadRequest(ModelState);
+
+                var user = await _userManager.FindByEmailAsync(request.Email);
+                if (user == null)
+                {
+                    res.ResponseCode = ResponseCodes.NotFound;
+                    res.ResponseMessage = "User with this email does not exist.";
+                    return Ok(res);
+                }
+
+                var result = await _userManager.ResetPasswordAsync(user, request.Token, request.NewPassword);
+                
+                if (result.Succeeded)
+                {
+                    res.ResponseCode = ResponseCodes.Success;
+                    res.ResponseMessage = "Password has been reset successfully.";
+                }
+                else
+                {
+                    res.ResponseCode = ResponseCodes.Error;
+                    res.ResponseMessage = string.Join(", ", result.Errors.Select(x => x.Description));
+                }
+                
+                return Ok(res);
+            }
+            catch (Exception ex)
+            {
+                Logs.LogError(SerilogKeywordProject.Coaching, SerilogKeywordController.Accounts, SerilogKeywordAction.ResetPassword, null, ex);
+                return StatusCode((int)ResponseCodes.Error);
+            }
         }
     }
 }

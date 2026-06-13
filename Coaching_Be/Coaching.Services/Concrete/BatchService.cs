@@ -23,5 +23,8 @@ namespace Coaching.Services.Concrete
 
         public async Task<bool> UpdateBatch(int id, BatchRequestVM request, string userId)
             => await _batchRepository.UpdateBatch(id, request, userId);
+
+        public async Task<bool> DeleteBatch(int id, string userId)
+            => await _batchRepository.DeleteBatch(id, userId);
     }
 }

@@ -14,6 +14,11 @@ namespace Coaching.DataModel.Model
         [ForeignKey(nameof(CourseId))]
         public Course Course { get; set; }
 
+        public int? BatchId { get; set; }
+
+        [ForeignKey(nameof(BatchId))]
+        public Batch Batch { get; set; }
+
         [Required, MaxLength(300)]
         public string Title { get; set; }
 
@@ -30,5 +35,7 @@ namespace Coaching.DataModel.Model
         public string AccessMode { get; set; } = "Both"; // Online, Offline, Both
 
         public int DisplayOrder { get; set; } = 0;
+
+        public bool IsPremium { get; set; } = true; // true = Locked for non-admitted students, false = Free for everyone
     }
 }

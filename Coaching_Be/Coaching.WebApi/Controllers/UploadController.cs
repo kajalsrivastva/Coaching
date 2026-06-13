@@ -30,10 +30,10 @@ namespace Coaching.WebApi.Controllers
             }
 
             var extension = Path.GetExtension(file.FileName).ToLower();
-            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp", ".pdf" };
             if (!allowedExtensions.Contains(extension))
             {
-                return BadRequest(new { message = "Invalid image format. Allowed formats: .jpg, .jpeg, .png, .gif, .webp" });
+                return BadRequest(new { message = "Invalid file format. Allowed formats: .jpg, .jpeg, .png, .gif, .webp, .pdf" });
             }
 
             var uploadsFolder = Path.Combine(_environment.WebRootPath, "uploads");

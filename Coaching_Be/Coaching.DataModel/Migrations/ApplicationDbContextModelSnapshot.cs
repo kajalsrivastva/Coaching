@@ -69,6 +69,60 @@ namespace Coaching.DataModel.Migrations
                     b.ToTable("AppUsers");
                 });
 
+            modelBuilder.Entity("Coaching.DataModel.Model.Attendance", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BatchId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EnrollmentId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ModifiedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Remarks")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BatchId");
+
+                    b.HasIndex("CreatedUserId");
+
+                    b.HasIndex("EnrollmentId");
+
+                    b.HasIndex("ModifiedUserId");
+
+                    b.ToTable("Attendances");
+                });
+
             modelBuilder.Entity("Coaching.DataModel.Model.Batch", b =>
                 {
                     b.Property<int>("Id")
@@ -476,6 +530,9 @@ namespace Coaching.DataModel.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<decimal?>("FeeAmount")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -490,6 +547,14 @@ namespace Coaching.DataModel.Migrations
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("PaymentMode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("PaymentStatus")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Phone")
                         .IsRequired()
@@ -509,6 +574,10 @@ namespace Coaching.DataModel.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("TransactionId")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AppUserId");
@@ -520,6 +589,66 @@ namespace Coaching.DataModel.Migrations
                     b.HasIndex("ModifiedUserId");
 
                     b.ToTable("Enrollments");
+                });
+
+            modelBuilder.Entity("Coaching.DataModel.Model.MockTest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BatchId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ModifiedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("PassingMarks")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TotalMarks")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BatchId");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("CreatedUserId");
+
+                    b.HasIndex("ModifiedUserId");
+
+                    b.ToTable("MockTests");
                 });
 
             modelBuilder.Entity("Coaching.DataModel.Model.SiteSettings", b =>
@@ -584,6 +713,9 @@ namespace Coaching.DataModel.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<int?>("BatchId")
+                        .HasColumnType("int");
+
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
 
@@ -608,6 +740,9 @@ namespace Coaching.DataModel.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsPremium")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime?>("ModifiedDate")
                         .HasColumnType("datetime2");
 
@@ -626,6 +761,8 @@ namespace Coaching.DataModel.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BatchId");
+
                     b.HasIndex("CourseId");
 
                     b.HasIndex("CreatedUserId");
@@ -633,6 +770,135 @@ namespace Coaching.DataModel.Migrations
                     b.HasIndex("ModifiedUserId");
 
                     b.ToTable("StudyMaterials");
+                });
+
+            modelBuilder.Entity("Coaching.DataModel.Model.TestAttempt", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AppUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("CheatingAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsAutoSubmitted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MockTestId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ModifiedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.HasIndex("CreatedUserId");
+
+                    b.HasIndex("MockTestId");
+
+                    b.HasIndex("ModifiedUserId");
+
+                    b.ToTable("TestAttempts");
+                });
+
+            modelBuilder.Entity("Coaching.DataModel.Model.TestQuestion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CorrectOption")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Marks")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MockTestId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("ModifiedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ModifiedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("OptionA")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OptionB")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OptionC")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OptionD")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("QuestionText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedUserId");
+
+                    b.HasIndex("MockTestId");
+
+                    b.HasIndex("ModifiedUserId");
+
+                    b.ToTable("TestQuestions");
                 });
 
             modelBuilder.Entity("Coaching.DataModel.Model.Testimonial", b =>
@@ -854,6 +1120,37 @@ namespace Coaching.DataModel.Migrations
                     b.Navigation("ModifiedUser");
                 });
 
+            modelBuilder.Entity("Coaching.DataModel.Model.Attendance", b =>
+                {
+                    b.HasOne("Coaching.DataModel.Model.Batch", "Batch")
+                        .WithMany()
+                        .HasForeignKey("BatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "CreatedUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedUserId");
+
+                    b.HasOne("Coaching.DataModel.Model.Enrollment", "Enrollment")
+                        .WithMany()
+                        .HasForeignKey("EnrollmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "ModifiedUser")
+                        .WithMany()
+                        .HasForeignKey("ModifiedUserId");
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("CreatedUser");
+
+                    b.Navigation("Enrollment");
+
+                    b.Navigation("ModifiedUser");
+                });
+
             modelBuilder.Entity("Coaching.DataModel.Model.Batch", b =>
                 {
                     b.HasOne("Coaching.DataModel.Model.Course", "Course")
@@ -959,6 +1256,35 @@ namespace Coaching.DataModel.Migrations
                     b.Navigation("ModifiedUser");
                 });
 
+            modelBuilder.Entity("Coaching.DataModel.Model.MockTest", b =>
+                {
+                    b.HasOne("Coaching.DataModel.Model.Batch", "Batch")
+                        .WithMany()
+                        .HasForeignKey("BatchId");
+
+                    b.HasOne("Coaching.DataModel.Model.Course", "Course")
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "CreatedUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedUserId");
+
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "ModifiedUser")
+                        .WithMany()
+                        .HasForeignKey("ModifiedUserId");
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("Course");
+
+                    b.Navigation("CreatedUser");
+
+                    b.Navigation("ModifiedUser");
+                });
+
             modelBuilder.Entity("Coaching.DataModel.Model.SiteSettings", b =>
                 {
                     b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "CreatedUser")
@@ -976,6 +1302,10 @@ namespace Coaching.DataModel.Migrations
 
             modelBuilder.Entity("Coaching.DataModel.Model.StudyMaterial", b =>
                 {
+                    b.HasOne("Coaching.DataModel.Model.Batch", "Batch")
+                        .WithMany()
+                        .HasForeignKey("BatchId");
+
                     b.HasOne("Coaching.DataModel.Model.Course", "Course")
                         .WithMany()
                         .HasForeignKey("CourseId")
@@ -990,9 +1320,65 @@ namespace Coaching.DataModel.Migrations
                         .WithMany()
                         .HasForeignKey("ModifiedUserId");
 
+                    b.Navigation("Batch");
+
                     b.Navigation("Course");
 
                     b.Navigation("CreatedUser");
+
+                    b.Navigation("ModifiedUser");
+                });
+
+            modelBuilder.Entity("Coaching.DataModel.Model.TestAttempt", b =>
+                {
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "CreatedUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedUserId");
+
+                    b.HasOne("Coaching.DataModel.Model.MockTest", "MockTest")
+                        .WithMany()
+                        .HasForeignKey("MockTestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "ModifiedUser")
+                        .WithMany()
+                        .HasForeignKey("ModifiedUserId");
+
+                    b.Navigation("AppUser");
+
+                    b.Navigation("CreatedUser");
+
+                    b.Navigation("MockTest");
+
+                    b.Navigation("ModifiedUser");
+                });
+
+            modelBuilder.Entity("Coaching.DataModel.Model.TestQuestion", b =>
+                {
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "CreatedUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedUserId");
+
+                    b.HasOne("Coaching.DataModel.Model.MockTest", "MockTest")
+                        .WithMany()
+                        .HasForeignKey("MockTestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Coaching.DataModel.Model.Common.ApplicationUser", "ModifiedUser")
+                        .WithMany()
+                        .HasForeignKey("ModifiedUserId");
+
+                    b.Navigation("CreatedUser");
+
+                    b.Navigation("MockTest");
 
                     b.Navigation("ModifiedUser");
                 });

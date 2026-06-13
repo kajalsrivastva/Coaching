@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,6 +20,9 @@ namespace Coaching.Core.Helper
         public static string Testimonial = "Testimonial";
         public static string Contact = "Contact";
         public static string SiteSettings = "SiteSettings";
+        public static string Attendance = "Attendance";
+        public static string StudyMaterial = "StudyMaterial";
+        public static string MockTest = "MockTest";
     }
     public static class SerilogKeywordAction
     {
@@ -34,5 +37,7 @@ namespace Coaching.Core.Helper
         public static string Delete = "Delete";
         public static string Submit = "Submit";
         public static string UpdateStatus = "UpdateStatus";
+        public static string ForgotPassword = "ForgotPassword";
+        public static string ResetPassword = "ResetPassword";
     }
 }

@@ -9,5 +9,6 @@ namespace Coaching.Services.Abstract
         Task<BatchResponseVM> GetBatchById(int id);
         Task<BatchResponseVM> CreateBatch(BatchRequestVM request, string userId);
         Task<bool> UpdateBatch(int id, BatchRequestVM request, string userId);
+        Task<bool> DeleteBatch(int id, string userId);
     }
 }
