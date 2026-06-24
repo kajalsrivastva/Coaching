@@ -25,6 +25,9 @@ namespace Coaching.DataModel.Model
 
         public decimal? Fee { get; set; }
 
+        [MaxLength(20)]
+        public string FeeType { get; set; } = "One-Time"; // One-Time, Monthly
+
         [MaxLength(200)]
         public string Duration { get; set; }
 

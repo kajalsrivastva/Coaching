@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import api, { endpoints } from "@/lib/api";
 import { Enrollment, Batch } from "@/types";
 import toast from "react-hot-toast";
-import { Edit2, X, Save, Trash2 } from "lucide-react";
+import { Edit2, X, Save, Trash2, DollarSign } from "lucide-react";
+import { PaymentManagerModal } from "@/components/PaymentManagerModal";
 
 const statusColors: Record<string, string> = {
   Pending: "bg-yellow-100 text-yellow-700",
@@ -17,6 +18,7 @@ export default function AdminEnrollmentsPage() {
   const [loading, setLoading] = useState(true);
 
   const [editModalData, setEditModalData] = useState<Enrollment | null>(null);
+  const [paymentModalData, setPaymentModalData] = useState<Enrollment | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const fetchData = async () => {
@@ -124,20 +126,12 @@ export default function AdminEnrollmentsPage() {
                           Approve
                         </button>
                       )}
-                      {e.paymentStatus !== "Completed" && (
                         <button 
-                          onClick={async () => {
-                            try {
-                              await api.put(`/enrollment/mark-as-paid/${e.id}`, { transactionId: "CASH" });
-                              toast.success("Marked as paid!");
-                              fetchData();
-                            } catch { toast.error("Failed to mark as paid"); }
-                          }}
-                          className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-blue-100 transition-all border border-blue-100"
+                          onClick={() => setPaymentModalData(e)}
+                          className="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-[10px] font-black uppercase tracking-widest hover:bg-blue-100 transition-all border border-blue-100 flex items-center gap-1"
                         >
-                          Mark Paid
+                          <DollarSign size={12} /> Manage Payments
                         </button>
-                      )}
                       {e.status !== "Rejected" && (
                         <button 
                           onClick={() => updateStatus(e.id, "Rejected")} 
@@ -229,6 +223,15 @@ export default function AdminEnrollmentsPage() {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Payment Manager Modal */}
+      {paymentModalData && (
+        <PaymentManagerModal 
+          enrollment={paymentModalData} 
+          onClose={() => setPaymentModalData(null)} 
+          onUpdate={fetchData} 
+        />
       )}
     </div>
   );

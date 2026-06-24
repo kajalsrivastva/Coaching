@@ -25,6 +25,7 @@ namespace Coaching.Repositories.Concrete
                     Subject = c.Subject,
                     ClassName = c.ClassName,
                     Fee = c.Fee,
+                    FeeType = c.FeeType,
                     Duration = c.Duration,
                     TotalSeats = c.TotalSeats,
                     BadgeText = c.BadgeText,
@@ -60,6 +61,7 @@ namespace Coaching.Repositories.Concrete
                     Subject = c.Subject,
                     ClassName = c.ClassName,
                     Fee = c.Fee,
+                    FeeType = c.FeeType,
                     Duration = c.Duration,
                     TotalSeats = c.TotalSeats,
                     BadgeText = c.BadgeText,
@@ -92,6 +94,7 @@ namespace Coaching.Repositories.Concrete
                 Subject = request.Subject,
                 ClassName = request.ClassName,
                 Fee = request.Fee,
+                FeeType = request.FeeType ?? "One-Time",
                 Duration = request.Duration,
                 TotalSeats = request.TotalSeats,
                 BadgeText = request.BadgeText,
@@ -116,6 +119,7 @@ namespace Coaching.Repositories.Concrete
             course.Subject = request.Subject;
             course.ClassName = request.ClassName;
             course.Fee = request.Fee;
+            course.FeeType = request.FeeType ?? "One-Time";
             course.Duration = request.Duration;
             course.TotalSeats = request.TotalSeats;
             course.BadgeText = request.BadgeText;

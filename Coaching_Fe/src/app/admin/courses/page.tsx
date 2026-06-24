@@ -12,6 +12,7 @@ const emptyForm = {
   subject: "", 
   className: "", 
   fee: 0, 
+  feeType: "One-Time",
   duration: "", 
   totalSeats: 0, 
   badgeText: "", 
@@ -111,8 +112,8 @@ export default function AdminCoursesPage() {
             {[
               { label: "Course Title *", key: "title", type: "text", placeholder: "e.g. Class 10th Math" },
               { label: "Class *", key: "className", type: "select" },
-              { label: "Subject", key: "subject", type: "text", placeholder: "e.g. Mathematics" },
               { label: "Fee (₹)", key: "fee", type: "number", placeholder: "0" },
+              { label: "Fee Type *", key: "feeType", type: "select" },
               { label: "Duration", key: "duration", type: "text", placeholder: "e.g. 1 Year" },
               { label: "Total Seats", key: "totalSeats", type: "number", placeholder: "0" },
               { label: "Badge (Optional)", key: "badgeText", type: "text", placeholder: "e.g. New Batch" },
@@ -134,6 +135,21 @@ export default function AdminCoursesPage() {
                       {["Class 9", "Class 10", "Class 11", "Class 12", "Other"].map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
                       ))}
+                    </select>
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
+                      <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                    </div>
+                  </div>
+                ) : f.key === "feeType" ? (
+                  <div className="relative">
+                    <select
+                      required
+                      value={(form as any)[f.key]}
+                      onChange={(e) => setForm({ ...form, [f.key]: e.target.value })}
+                      className="w-full border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm bg-white transition-all shadow-sm appearance-none"
+                    >
+                      <option value="One-Time">One-Time Fee</option>
+                      <option value="Monthly">Monthly Fee</option>
                     </select>
                     <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-400">
                       <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>

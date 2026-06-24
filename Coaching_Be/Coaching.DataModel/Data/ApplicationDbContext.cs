@@ -18,6 +18,7 @@ namespace Coaching.DataModel.Data
         public DbSet<SiteSettings> SiteSettings { get; set; }
         public DbSet<StudyMaterial> StudyMaterials { get; set; }
         public DbSet<DoubtQuery> DoubtQueries { get; set; }
+        public DbSet<FeePayment> FeePayments { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
         public DbSet<MockTest> MockTests { get; set; }
         public DbSet<TestQuestion> TestQuestions { get; set; }

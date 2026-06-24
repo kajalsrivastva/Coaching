@@ -23,6 +23,7 @@ namespace Coaching.Core.Helper
         public static string Attendance = "Attendance";
         public static string StudyMaterial = "StudyMaterial";
         public static string MockTest = "MockTest";
+        public static string FeePayments = "FeePayments";
     }
     public static class SerilogKeywordAction
     {
@@ -39,5 +40,6 @@ namespace Coaching.Core.Helper
         public static string UpdateStatus = "UpdateStatus";
         public static string ForgotPassword = "ForgotPassword";
         public static string ResetPassword = "ResetPassword";
+
     }
 }

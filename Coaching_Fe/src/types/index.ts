@@ -10,7 +10,8 @@ export interface Course {
   shortDescription: string;
   subject: string;
   className: string;
-  fee: number;
+  fee: number | null;
+  feeType: string;
   duration: string;
   totalSeats: number;
   badgeText: string;
@@ -79,6 +80,7 @@ export interface Enrollment {
   previousClass: string;
   status: string;
   adminRemarks: string;
+  validUpto: string | null;
   createdDate: string;
 }
 
@@ -87,9 +89,20 @@ export interface ContactQuery {
   name: string;
   phone: string;
   message: string;
-  status: string;
-  adminNotes: string;
+  transactionId: string | null;
+  feeAmount: number | null;
+  validUpto: string | null;
   createdDate: string;
+}
+
+export interface FeePayment {
+  id: number;
+  enrollmentId: number;
+  amount: number;
+  paymentDate: string;
+  paymentMethod: string;
+  transactionId: string;
+  status: string;
 }
 
 export interface UserInfo {

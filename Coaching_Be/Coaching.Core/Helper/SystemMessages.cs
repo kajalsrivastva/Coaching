@@ -54,5 +54,8 @@ namespace Coaching.Core.Helper
         // Site Settings
         public static string SettingsUpdatedSuccessfully = "Settings updated successfully.";
         public static string SettingsNotFound = "Settings not found.";
+        public static string Success = "Success";
+
+
     }
 }

@@ -52,6 +52,7 @@ namespace Coaching.ViewModel
         public string PaymentStatus { get; set; }
         public string TransactionId { get; set; }
         public decimal? FeeAmount { get; set; }
+        public DateTime? ValidUpto { get; set; }
         public DateTime CreatedDate { get; set; }
     }
 

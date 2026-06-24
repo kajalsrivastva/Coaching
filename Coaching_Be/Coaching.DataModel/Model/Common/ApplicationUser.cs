@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +10,7 @@ namespace Coaching.DataModel.Model.Common
     public class ApplicationUser:IdentityUser
     {
         public bool IsActive { get; set; } = true;
+        public string ActiveSessionId { get; set; }
     }
     public class ApplicationRole :IdentityRole { }
 }

@@ -10,6 +10,7 @@ namespace Coaching.ViewModel
         public string? Subject { get; set; }
         public string? ClassName { get; set; }
         public decimal? Fee { get; set; }
+        public string? FeeType { get; set; } = "One-Time"; // One-Time, Monthly
         public string? Duration { get; set; }
         public int? TotalSeats { get; set; }
         public string? BadgeText { get; set; }
@@ -29,6 +30,7 @@ namespace Coaching.ViewModel
         public string Subject { get; set; }
         public string ClassName { get; set; }
         public decimal? Fee { get; set; }
+        public string FeeType { get; set; } = "One-Time"; // One-Time, Monthly
         public string Duration { get; set; }
         public int? TotalSeats { get; set; }
         public string BadgeText { get; set; }

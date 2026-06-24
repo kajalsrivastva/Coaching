@@ -118,6 +118,28 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)),
         RoleClaimType = ClaimTypes.Role   // Maps to the role claim type used in JWT tokens
     };
+
+    options.Events = new JwtBearerEvents
+    {
+        OnTokenValidated = async context =>
+        {
+            var userManager = context.HttpContext.RequestServices.GetRequiredService<Microsoft.AspNetCore.Identity.UserManager<Coaching.DataModel.Model.Common.ApplicationUser>>();
+            var userEmail = context.Principal.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+            var tokenSessionId = context.Principal.FindFirst("ActiveSessionId")?.Value;
+
+            if (!string.IsNullOrEmpty(userEmail))
+            {
+                var user = await userManager.FindByEmailAsync(userEmail);
+                if (user != null && !string.IsNullOrEmpty(user.ActiveSessionId))
+                {
+                    if (user.ActiveSessionId != tokenSessionId)
+                    {
+                        context.Fail("Session expired. You logged in on another device.");
+                    }
+                }
+            }
+        }
+    };
 });
 #endregion
 
@@ -147,6 +169,8 @@ builder.Services.AddTransient<IAttendanceRepository, AttendanceRepository>();
 builder.Services.AddTransient<IMockTestService, MockTestService>();
 builder.Services.AddTransient<IMockTestRepository, MockTestRepository>();
 builder.Services.AddTransient<IPaymentService, PaymentService>();
+builder.Services.AddTransient<IFeePaymentRepository, FeePaymentRepository>();
+builder.Services.AddTransient<IFeePaymentService, FeePaymentService>();
 #endregion
 
 #region CORS

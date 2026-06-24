@@ -129,7 +129,17 @@ namespace Coaching.WebApi.Controllers
 
                 if (result.Item1.Succeeded && userData.IsActive)
                {
-                    userData.Token = GenerateJSONWebToken(login, userData.UserRoles.ToArray(), userData);
+                    var appUser = await _userManager.FindByEmailAsync(login.Email);
+                    if (appUser != null)
+                    {
+                        appUser.ActiveSessionId = Guid.NewGuid().ToString();
+                        await _userManager.UpdateAsync(appUser);
+                        userData.Token = GenerateJSONWebToken(login, userData.UserRoles.ToArray(), userData, appUser.ActiveSessionId);
+                    }
+                    else
+                    {
+                        userData.Token = GenerateJSONWebToken(login, userData.UserRoles.ToArray(), userData, null);
+                    }
 
                     response.ResponseData = userData;
                     response.ResponseCode = ResponseCodes.Success;
@@ -148,7 +158,7 @@ namespace Coaching.WebApi.Controllers
                 throw;
             }
         }
-        private string GenerateJSONWebToken(LoginRequestVM login, string[] roles, UserInfo userData)
+        private string GenerateJSONWebToken(LoginRequestVM login, string[] roles, UserInfo userData, string activeSessionId)
         {
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
 
@@ -158,6 +168,11 @@ namespace Coaching.WebApi.Controllers
                new Claim(JwtRegisteredClaimNames.Email, login.Email ?? null),
                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
+            
+            if (!string.IsNullOrEmpty(activeSessionId))
+            {
+                claims.Add(new Claim("ActiveSessionId", activeSessionId));
+            }
             // ✅ Add Roles
             if (roles != null)
             {

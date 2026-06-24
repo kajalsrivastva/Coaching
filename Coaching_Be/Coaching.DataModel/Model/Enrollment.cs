@@ -48,6 +48,8 @@ namespace Coaching.DataModel.Model
 
         public decimal? FeeAmount { get; set; }
 
+        public DateTime? ValidUpto { get; set; }
+
         // Optional link to registered AppUser
         public int? AppUserId { get; set; }
         

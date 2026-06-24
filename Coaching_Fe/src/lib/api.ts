@@ -20,6 +20,28 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Handle 401 Unauthorized globally
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("pcc_token");
+        localStorage.removeItem("pcc_user");
+        localStorage.removeItem("pcc_admin_token");
+        localStorage.removeItem("pcc_admin_user");
+        
+        // Don't redirect if we're already on login page
+        if (!window.location.pathname.includes('/login')) {
+          alert("Session expired. You logged in on another device.");
+          window.location.href = "/login";
+        }
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default api;
 
 export const endpoints = {
@@ -100,6 +122,12 @@ export const endpoints = {
     create: "/StudyMaterial",
     update: (id: number) => `/StudyMaterial/${id}`,
     delete: (id: number) => `/StudyMaterial/${id}`,
+  },
+  feePayments: {
+    byEnrollment: (enrollmentId: number) => `/FeePayments/enrollment/${enrollmentId}`,
+    recordOffline: "/FeePayments/record-offline",
+    initiateOnline: "/FeePayments/initiate-online",
+    updateStatus: (paymentId: number) => `/FeePayments/update-status/${paymentId}`
   },
   upload: "/Upload"
 };

@@ -3,7 +3,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import api, { endpoints } from "@/lib/api";
-import { FileText, Link as LinkIcon, FileCheck, LogOut, Search, BookOpen, GraduationCap, Lock, Unlock } from "lucide-react";
+import { FileText, Link as LinkIcon, FileCheck, LogOut, Search, BookOpen, GraduationCap, Lock, Unlock, DollarSign } from "lucide-react";
 import Link from "next/link";
 
 export default function StudentPanelPage() {
@@ -80,7 +80,9 @@ export default function StudentPanelPage() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        {enrollments.length > 0 ? (
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <Link href="/student-panel/attendance" className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-3 hover:border-primary hover:shadow-md transition-all group">
             <div className="w-12 h-12 rounded-full bg-blue-50 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
               <FileCheck size={24} />
@@ -93,6 +95,13 @@ export default function StudentPanelPage() {
               <FileText size={24} />
             </div>
             <span className="font-bold text-gray-800">Mock Tests</span>
+          </Link>
+
+          <Link href="/student-panel/payments" className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center justify-center gap-3 hover:border-primary hover:shadow-md transition-all group">
+            <div className="w-12 h-12 rounded-full bg-blue-50 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+              <DollarSign size={24} />
+            </div>
+            <span className="font-bold text-gray-800">Fees & Payments</span>
           </Link>
         </div>
 
@@ -199,6 +208,21 @@ export default function StudentPanelPage() {
             <p className="text-gray-500 max-w-sm mx-auto">
               We couldn't find any study materials matching your criteria. Try changing your filters or check back later.
             </p>
+          </div>
+        )}
+          </>
+        ) : (
+          <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm mt-8">
+            <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <GraduationCap size={32} className="text-primary" />
+            </div>
+            <h3 className="text-xl font-bold text-gray-800 mb-2">You haven't enrolled yet!</h3>
+            <p className="text-gray-500 max-w-md mx-auto mb-6">
+              You need to purchase or enroll in a course to access study materials, mock tests, and attendance tracking.
+            </p>
+            <Link href="/student-panel/courses" className="btn-primary inline-block">
+              Browse Courses
+            </Link>
           </div>
         )}
     </div>

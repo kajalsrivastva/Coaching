@@ -36,6 +36,7 @@ namespace Coaching.Repositories.Concrete
                     PaymentStatus = e.PaymentStatus,
                     TransactionId = e.TransactionId,
                     FeeAmount = e.FeeAmount,
+                    ValidUpto = e.ValidUpto,
                     CreatedDate = e.CreatedDate
                 })
                 .ToListAsync();
@@ -65,6 +66,7 @@ namespace Coaching.Repositories.Concrete
                     PaymentStatus = e.PaymentStatus,
                     TransactionId = e.TransactionId,
                     FeeAmount = e.FeeAmount,
+                    ValidUpto = e.ValidUpto,
                     CreatedDate = e.CreatedDate
                 })
                 .ToListAsync();
@@ -93,6 +95,7 @@ namespace Coaching.Repositories.Concrete
                     PaymentStatus = e.PaymentStatus,
                     TransactionId = e.TransactionId,
                     FeeAmount = e.FeeAmount,
+                    ValidUpto = e.ValidUpto,
                     CreatedDate = e.CreatedDate
                 })
                 .FirstOrDefaultAsync();
@@ -122,6 +125,7 @@ namespace Coaching.Repositories.Concrete
                     PaymentStatus = e.PaymentStatus,
                     TransactionId = e.TransactionId,
                     FeeAmount = e.FeeAmount,
+                    ValidUpto = e.ValidUpto,
                     CreatedDate = e.CreatedDate
                 })
                 .ToListAsync();
