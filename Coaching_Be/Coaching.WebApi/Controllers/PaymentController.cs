@@ -14,11 +14,13 @@ namespace Coaching.WebApi.Controllers
     {
         private readonly IPaymentService _paymentService;
         private readonly IEnrollmentRepository _enrollmentRepository;
+        private readonly IFeePaymentRepository _feePaymentRepository;
 
-        public PaymentController(IPaymentService paymentService, IEnrollmentRepository enrollmentRepository)
+        public PaymentController(IPaymentService paymentService, IEnrollmentRepository enrollmentRepository, IFeePaymentRepository feePaymentRepository)
         {
             _paymentService = paymentService;
             _enrollmentRepository = enrollmentRepository;
+            _feePaymentRepository = feePaymentRepository;
         }
 
         public class CreateOrderRequest
@@ -63,6 +65,23 @@ namespace Coaching.WebApi.Controllers
                 {
                     // Update enrollment status
                     await _enrollmentRepository.UpdatePaymentStatus(request.EnrollmentId, "Completed", request.RazorpayPaymentId);
+                    
+                    // Fetch enrollment to get the FeeAmount
+                    var enrollment = await _enrollmentRepository.GetEnrollmentById(request.EnrollmentId);
+                    if (enrollment != null)
+                    {
+                        var feePaymentRequest = new Coaching.ViewModel.FeePaymentRequestVM
+                        {
+                            EnrollmentId = request.EnrollmentId,
+                            Amount = enrollment.FeeAmount.GetValueOrDefault(0),
+                            PaymentMode = "Online",
+                            FeeMonth = "Full Course", // Or derived logic
+                            Remarks = "Paid online via Razorpay",
+                            TransactionId = request.RazorpayPaymentId
+                        };
+                        // Record payment using System as admin user
+                        await _feePaymentRepository.RecordOfflinePayment(feePaymentRequest, "System");
+                    }
                     
                     return Ok(new { responseCode = ResponseCodes.Success, responseMessage = "Payment verified successfully" });
                 }

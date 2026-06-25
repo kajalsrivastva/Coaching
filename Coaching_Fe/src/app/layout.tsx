@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { AuthProvider } from "@/context/AuthContext";
 import { SiteSettingsProvider } from "@/context/SiteSettingsContext";
+import PwaRegistry from "@/components/PwaRegistry";
 
 export const metadata: Metadata = {
   title: "PCC - Subodh Sir | Online Coaching for Class 11th Physics & Math",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     description: "Best coaching for Class 11th Physics & Math",
     type: "website",
   },
+  manifest: "/manifest.json",
 };
 
 export default function RootLayout({
@@ -24,8 +26,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="hi">
+    <html lang="hi" suppressHydrationWarning>
       <body>
+        <PwaRegistry />
         <AuthProvider>
           <SiteSettingsProvider>
             <Navbar />

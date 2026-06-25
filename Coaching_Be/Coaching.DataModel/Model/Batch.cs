@@ -24,6 +24,17 @@ namespace Coaching.DataModel.Model
 
         public int FilledSeats { get; set; } = 0;
 
+        [MaxLength(200)]
+        public string Schedule { get; set; } // "Mon-Sat, 7AM-9AM"
+
+        [MaxLength(200)]
+        public string LiveClassLink { get; set; } // Google Meet / Zoom link for online
+
+        [MaxLength(100)]
+        public string InstructorName { get; set; }
+
+        public DateTime? EnrollmentDeadline { get; set; }
+
         [MaxLength(50)]
         public string Status { get; set; } = "Upcoming";
     }

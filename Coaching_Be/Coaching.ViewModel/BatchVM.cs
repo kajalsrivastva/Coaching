@@ -10,6 +10,10 @@ namespace Coaching.ViewModel
         public DateTime? EndDate { get; set; }
         public int? TotalSeats { get; set; }
         public string? Status { get; set; } = "Upcoming";
+        public string? Schedule { get; set; }
+        public string? LiveClassLink { get; set; }
+        public string? InstructorName { get; set; }
+        public DateTime? EnrollmentDeadline { get; set; }
     }
 
     public class BatchResponseVM
@@ -25,6 +29,10 @@ namespace Coaching.ViewModel
         public int FilledSeats { get; set; }
         public int? AvailableSeats => TotalSeats - FilledSeats;
         public string Status { get; set; }
+        public string Schedule { get; set; }
+        public string LiveClassLink { get; set; }
+        public string InstructorName { get; set; }
+        public DateTime? EnrollmentDeadline { get; set; }
     }
 
     public class BatchListResponse : BaseResponse

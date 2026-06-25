@@ -220,7 +220,7 @@ export default function StudentPanelPage() {
             <p className="text-gray-500 max-w-md mx-auto mb-6">
               You need to purchase or enroll in a course to access study materials, mock tests, and attendance tracking.
             </p>
-            <Link href="/student-panel/courses" className="btn-primary inline-block">
+            <Link href="/courses" className="btn-primary inline-block">
               Browse Courses
             </Link>
           </div>

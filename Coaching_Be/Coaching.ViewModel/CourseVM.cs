@@ -12,13 +12,13 @@ namespace Coaching.ViewModel
         public decimal? Fee { get; set; }
         public string? FeeType { get; set; } = "One-Time"; // One-Time, Monthly
         public string? Duration { get; set; }
-        public int? TotalSeats { get; set; }
         public string? BadgeText { get; set; }
         public int? DisplayOrder { get; set; }
         public string? Mode { get; set; } = "Both";
         public string? HighlightPoints { get; set; }
-        public string? Schedule { get; set; }
-        public string? LiveClassLink { get; set; }
+        public string? ImageUrl { get; set; }
+        public bool IsPublished { get; set; } = true;
+        public bool IsComboCourse { get; set; } = false;
     }
 
     public class CourseResponseVM
@@ -32,13 +32,13 @@ namespace Coaching.ViewModel
         public decimal? Fee { get; set; }
         public string FeeType { get; set; } = "One-Time"; // One-Time, Monthly
         public string Duration { get; set; }
-        public int? TotalSeats { get; set; }
         public string BadgeText { get; set; }
         public int? DisplayOrder { get; set; }
         public string Mode { get; set; }
         public string HighlightPoints { get; set; }
-        public string Schedule { get; set; }
-        public string LiveClassLink { get; set; }
+        public string ImageUrl { get; set; }
+        public bool IsPublished { get; set; }
+        public bool IsComboCourse { get; set; }
         public List<BatchResponseVM> Batches { get; set; }
     }
 

@@ -18,9 +18,9 @@ export default function LoginPage() {
   // Already logged in → redirect
   useEffect(() => {
     if (hydrated && user) {
-      router.push(isAdmin ? "/admin" : "/student-panel");
+      window.location.href = isAdmin ? "/admin" : "/student-panel";
     }
-  }, [hydrated, user, isAdmin, router]);
+  }, [hydrated, user, isAdmin]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,12 +36,8 @@ export default function LoginPage() {
         login(data.responseData);
         toast.success(`Welcome back, ${data.responseData.firstName}!`);
 
-        // Role-based redirect
-        if (data.responseData.userRoles?.includes("Admin")) {
-          router.push("/admin");
-        } else {
-          router.push("/student-panel");
-        }
+        // We don't use router.push here because the useEffect above will handle the redirect
+        // robustly once the AuthContext updates the user state.
       } else {
         toast.error(data.responseMessage || "Invalid credentials.");
       }

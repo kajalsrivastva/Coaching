@@ -27,7 +27,11 @@ namespace Coaching.Repositories.Concrete
                     EndDate = b.EndDate,
                     TotalSeats = b.TotalSeats,
                     FilledSeats = b.FilledSeats,
-                    Status = b.Status
+                    Status = b.Status,
+                    Schedule = b.Schedule,
+                    LiveClassLink = b.LiveClassLink,
+                    InstructorName = b.InstructorName,
+                    EnrollmentDeadline = b.EnrollmentDeadline
                 })
                 .ToListAsync();
         }
@@ -48,7 +52,11 @@ namespace Coaching.Repositories.Concrete
                     EndDate = b.EndDate,
                     TotalSeats = b.TotalSeats,
                     FilledSeats = b.FilledSeats,
-                    Status = b.Status
+                    Status = b.Status,
+                    Schedule = b.Schedule,
+                    LiveClassLink = b.LiveClassLink,
+                    InstructorName = b.InstructorName,
+                    EnrollmentDeadline = b.EnrollmentDeadline
                 })
                 .ToListAsync();
         }
@@ -68,7 +76,11 @@ namespace Coaching.Repositories.Concrete
                     EndDate = b.EndDate,
                     TotalSeats = b.TotalSeats,
                     FilledSeats = b.FilledSeats,
-                    Status = b.Status
+                    Status = b.Status,
+                    Schedule = b.Schedule,
+                    LiveClassLink = b.LiveClassLink,
+                    InstructorName = b.InstructorName,
+                    EnrollmentDeadline = b.EnrollmentDeadline
                 })
                 .FirstOrDefaultAsync();
         }
@@ -83,6 +95,10 @@ namespace Coaching.Repositories.Concrete
                 EndDate = request.EndDate,
                 TotalSeats = request.TotalSeats,
                 Status = request.Status,
+                Schedule = request.Schedule,
+                LiveClassLink = request.LiveClassLink,
+                InstructorName = request.InstructorName,
+                EnrollmentDeadline = request.EnrollmentDeadline,
                 CreatedUserId = userId,
                 CreatedDate = DateTime.UtcNow,
                 IsActive = true
@@ -102,6 +118,10 @@ namespace Coaching.Repositories.Concrete
             batch.EndDate = request.EndDate;
             batch.TotalSeats = request.TotalSeats;
             batch.Status = request.Status;
+            batch.Schedule = request.Schedule;
+            batch.LiveClassLink = request.LiveClassLink;
+            batch.InstructorName = request.InstructorName;
+            batch.EnrollmentDeadline = request.EnrollmentDeadline;
             batch.ModifiedUserId = userId;
             batch.ModifiedDate = DateTime.UtcNow;
 

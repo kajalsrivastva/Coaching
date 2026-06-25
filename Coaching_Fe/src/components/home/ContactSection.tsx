@@ -91,6 +91,7 @@ export default function ContactSection() {
               <input
                 type="text"
                 required
+                suppressHydrationWarning
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your name"

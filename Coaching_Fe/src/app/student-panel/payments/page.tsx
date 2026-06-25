@@ -3,8 +3,9 @@ import { useState, useEffect } from "react";
 import api, { endpoints } from "@/lib/api";
 import { Enrollment } from "@/types";
 import toast from "react-hot-toast";
-import { DollarSign, Clock, CheckCircle, Calendar, CreditCard, ExternalLink, RefreshCw } from "lucide-react";
+import { DollarSign, Clock, CheckCircle, Calendar, CreditCard, ExternalLink, RefreshCw, FileText } from "lucide-react";
 import Link from "next/link";
+import InvoiceModal from "@/components/InvoiceModal";
 
 interface FeePayment {
   id: number;
@@ -23,6 +24,7 @@ export default function StudentPaymentsPage() {
   const [paymentsMap, setPaymentsMap] = useState<Record<number, FeePayment[]>>({});
   const [payingMonth, setPayingMonth] = useState<Record<number, string>>({});
   const [processing, setProcessing] = useState<Record<number, boolean>>({});
+  const [showMasterBill, setShowMasterBill] = useState<Enrollment | null>(null);
 
   useEffect(() => {
     fetchData();
@@ -111,7 +113,7 @@ export default function StudentPaymentsPage() {
           <DollarSign className="w-16 h-16 text-gray-200 mx-auto mb-4" />
           <h3 className="text-xl font-bold text-gray-800 mb-2">No active enrollments</h3>
           <p className="text-gray-500 mb-6">You need to enroll in a course to view fee details.</p>
-          <Link href="/student-panel/courses" className="btn-primary inline-flex items-center gap-2">
+          <Link href="/courses" className="btn-primary inline-flex items-center gap-2">
             Browse Courses
           </Link>
         </div>
@@ -189,7 +191,15 @@ export default function StudentPaymentsPage() {
 
                 {payments.length > 0 && (
                   <div className="p-6 sm:p-8">
-                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-widest mb-4">Payment History</h3>
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-sm font-bold text-gray-800 uppercase tracking-widest">Payment History</h3>
+                      <button 
+                        onClick={() => setShowMasterBill(enrollment)} 
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 font-bold rounded-lg hover:bg-blue-100 transition-colors text-xs uppercase tracking-wider"
+                      >
+                        <FileText size={14} /> Fee Statement
+                      </button>
+                    </div>
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse">
                         <thead>
@@ -237,6 +247,14 @@ export default function StudentPaymentsPage() {
             );
           })}
         </div>
+      )}
+      
+      {showMasterBill && (
+        <InvoiceModal 
+          payments={paymentsMap[showMasterBill.id] || []} 
+          enrollment={showMasterBill} 
+          onClose={() => setShowMasterBill(null)} 
+        />
       )}
     </div>
   );

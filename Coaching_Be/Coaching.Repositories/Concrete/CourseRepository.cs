@@ -27,9 +27,13 @@ namespace Coaching.Repositories.Concrete
                     Fee = c.Fee,
                     FeeType = c.FeeType,
                     Duration = c.Duration,
-                    TotalSeats = c.TotalSeats,
                     BadgeText = c.BadgeText,
                     DisplayOrder = c.DisplayOrder,
+                    Mode = c.Mode,
+                    HighlightPoints = c.HighlightPoints,
+                    ImageUrl = c.ImageUrl,
+                    IsPublished = c.IsPublished,
+                    IsComboCourse = c.IsComboCourse,
                     Batches = _context.Batches
                         .Where(b => b.CourseId == c.Id && b.IsActive)
                         .Select(b => new BatchResponseVM
@@ -42,7 +46,11 @@ namespace Coaching.Repositories.Concrete
                             EndDate = b.EndDate,
                             TotalSeats = b.TotalSeats,
                             FilledSeats = b.FilledSeats,
-                            Status = b.Status
+                            Status = b.Status,
+                            Schedule = b.Schedule,
+                            LiveClassLink = b.LiveClassLink,
+                            InstructorName = b.InstructorName,
+                            EnrollmentDeadline = b.EnrollmentDeadline
                         }).ToList()
                 })
                 .ToListAsync();
@@ -63,9 +71,13 @@ namespace Coaching.Repositories.Concrete
                     Fee = c.Fee,
                     FeeType = c.FeeType,
                     Duration = c.Duration,
-                    TotalSeats = c.TotalSeats,
                     BadgeText = c.BadgeText,
                     DisplayOrder = c.DisplayOrder,
+                    Mode = c.Mode,
+                    HighlightPoints = c.HighlightPoints,
+                    ImageUrl = c.ImageUrl,
+                    IsPublished = c.IsPublished,
+                    IsComboCourse = c.IsComboCourse,
                     Batches = _context.Batches
                         .Where(b => b.CourseId == c.Id && b.IsActive)
                         .Select(b => new BatchResponseVM
@@ -78,7 +90,11 @@ namespace Coaching.Repositories.Concrete
                             EndDate = b.EndDate,
                             TotalSeats = b.TotalSeats,
                             FilledSeats = b.FilledSeats,
-                            Status = b.Status
+                            Status = b.Status,
+                            Schedule = b.Schedule,
+                            LiveClassLink = b.LiveClassLink,
+                            InstructorName = b.InstructorName,
+                            EnrollmentDeadline = b.EnrollmentDeadline
                         }).ToList()
                 })
                 .FirstOrDefaultAsync();
@@ -96,9 +112,13 @@ namespace Coaching.Repositories.Concrete
                 Fee = request.Fee,
                 FeeType = request.FeeType ?? "One-Time",
                 Duration = request.Duration,
-                TotalSeats = request.TotalSeats,
                 BadgeText = request.BadgeText,
                 DisplayOrder = request.DisplayOrder,
+                Mode = request.Mode ?? "Both",
+                HighlightPoints = request.HighlightPoints,
+                ImageUrl = request.ImageUrl,
+                IsPublished = request.IsPublished,
+                IsComboCourse = request.IsComboCourse,
                 CreatedUserId = userId,
                 CreatedDate = DateTime.UtcNow,
                 IsActive = true
@@ -121,9 +141,13 @@ namespace Coaching.Repositories.Concrete
             course.Fee = request.Fee;
             course.FeeType = request.FeeType ?? "One-Time";
             course.Duration = request.Duration;
-            course.TotalSeats = request.TotalSeats;
             course.BadgeText = request.BadgeText;
             course.DisplayOrder = request.DisplayOrder;
+            course.Mode = request.Mode ?? "Both";
+            course.HighlightPoints = request.HighlightPoints;
+            course.ImageUrl = request.ImageUrl;
+            course.IsPublished = request.IsPublished;
+            course.IsComboCourse = request.IsComboCourse;
             course.ModifiedUserId = userId;
             course.ModifiedDate = DateTime.UtcNow;
 

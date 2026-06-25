@@ -13,13 +13,13 @@ export interface Course {
   fee: number | null;
   feeType: string;
   duration: string;
-  totalSeats: number;
   badgeText: string;
   displayOrder: number;
   mode: string;
   highlightPoints: string;
-  schedule: string;
-  liveClassLink: string;
+  imageUrl?: string;
+  isPublished: boolean;
+  isComboCourse: boolean;
   batches: Batch[];
 }
 
@@ -35,6 +35,10 @@ export interface Batch {
   filledSeats: number;
   availableSeats: number;
   status: string;
+  schedule?: string;
+  liveClassLink?: string;
+  instructorName?: string;
+  enrollmentDeadline?: string;
 }
 
 export interface Testimonial {

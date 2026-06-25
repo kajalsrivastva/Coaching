@@ -4,6 +4,7 @@ import api, { endpoints } from "@/lib/api";
 import toast from "react-hot-toast";
 import { X, Plus, DollarSign, Calendar, FileText, CheckCircle, Clock } from "lucide-react";
 import { Enrollment } from "@/types";
+import InvoiceModal from "./InvoiceModal";
 
 interface FeePayment {
   id: number;
@@ -22,6 +23,7 @@ export function PaymentManagerModal({ enrollment, onClose, onUpdate }: { enrollm
   const [loading, setLoading] = useState(true);
   const [showAdd, setShowAdd] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [showMasterBill, setShowMasterBill] = useState(false);
 
   const [form, setForm] = useState({
     amount: enrollment.feeAmount || 0,
@@ -91,9 +93,17 @@ export function PaymentManagerModal({ enrollment, onClose, onUpdate }: { enrollm
               {enrollment.studentName} • {enrollment.courseName}
             </p>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-            <X size={20} className="text-gray-500" />
-          </button>
+          <div className="flex gap-2">
+            <button onClick={() => setShowMasterBill(true)} className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 font-bold rounded-lg hover:bg-blue-100 transition-colors text-sm">
+              <FileText size={16} /> Fee Card / Bill
+            </button>
+            <button onClick={() => setShowAdd(!showAdd)} className="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary font-bold rounded-lg hover:bg-primary/20 transition-colors text-sm">
+              <Plus size={16} /> Record Payment
+            </button>
+            <button onClick={onClose} className="p-1.5 hover:bg-gray-100 rounded-lg text-gray-400 transition-colors">
+              <X size={20} />
+            </button>
+          </div>
         </div>
 
         {/* Content */}
@@ -185,7 +195,7 @@ export function PaymentManagerModal({ enrollment, onClose, onUpdate }: { enrollm
                       {p.remarks && <p className="text-xs text-gray-400 mt-2 bg-gray-50 inline-block px-2 py-1 rounded">Note: {p.remarks}</p>}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right flex flex-col items-end gap-2">
                     <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${p.status === 'Completed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
                       {p.status}
                     </span>
@@ -196,6 +206,13 @@ export function PaymentManagerModal({ enrollment, onClose, onUpdate }: { enrollm
           )}
         </div>
       </div>
+      {showMasterBill && (
+        <InvoiceModal 
+          payments={payments} 
+          enrollment={enrollment} 
+          onClose={() => setShowMasterBill(false)} 
+        />
+      )}
     </div>
   );
 }

@@ -1,0 +1,16 @@
+{
+  "name": "PCC - Subodh Sir | Online Coaching",
+  "short_name": "PCC Coaching",
+  "description": "Premier Coaching Centre - The best online coaching platform for students.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

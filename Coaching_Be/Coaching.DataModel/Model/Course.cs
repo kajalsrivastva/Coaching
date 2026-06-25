@@ -17,8 +17,10 @@ namespace Coaching.DataModel.Model
         [MaxLength(500)]
         public string ShortDescription { get; set; }
 
-        [MaxLength(100)]
+        [MaxLength(200)]
         public string Subject { get; set; }
+
+        public bool IsComboCourse { get; set; } = false;
 
         [MaxLength(50)]
         public string ClassName { get; set; }
@@ -31,8 +33,6 @@ namespace Coaching.DataModel.Model
         [MaxLength(200)]
         public string Duration { get; set; }
 
-        public int? TotalSeats { get; set; }
-
         [MaxLength(500)]
         public string BadgeText { get; set; }
 
@@ -41,13 +41,12 @@ namespace Coaching.DataModel.Model
         [MaxLength(20)]
         public string Mode { get; set; } = "Both"; // Online, Offline, Both
 
+        [MaxLength(1000)]
+        public string ImageUrl { get; set; } // Course Thumbnail
+
+        public bool IsPublished { get; set; } = true; // Draft/Publish Status
+
         [MaxLength(500)]
         public string HighlightPoints { get; set; } // comma-separated: "Live Classes,Recorded Lectures,Study Material"
-
-        [MaxLength(200)]
-        public string Schedule { get; set; } // "Mon-Sat, 7AM-9AM"
-
-        [MaxLength(200)]
-        public string LiveClassLink { get; set; } // Google Meet / Zoom link for online
     }
 }
